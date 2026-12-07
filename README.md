@@ -1,87 +1,247 @@
-# avatar-gacha
-
-手绘风 SVG 头像生成器与趣味头像扭蛋站：**139 个手绘部件 × 9 大槽位 × 主题套装 × 软/硬保底**。
-
-本仓库同时包含两部分：
-1. **[`@akairos/avatar-gacha`](packages/avatar/README.md)**（`packages/avatar`）：零依赖、可独立发布的 npm 包——让任何需要用户体系的站点都能**一行替代丑陋的默认头像**，也支持直接集成「换一只 / 锁部件」抽取流程。
-2. **头像扭蛋 Web 应用**（根目录 Nuxt 4 应用）：免注册即可试玩的访客抽取站，自带 SQLite 账本、会话历史胶片、互动部件图鉴与可分享藏品页。
+<div align="center">
+  <img src="docs/assets/logo.svg" alt="avatar-gacha Logo" width="96" height="96" />
+  <h1>avatar-gacha</h1>
+  <p>
+    <strong>Zero-dependency hand-drawn SVG avatar generator &amp; fun avatar gacha playground.</strong><br />
+    <strong>139 hand-drawn parts × 9 slots × 7 theme sets × soft/hard pity.</strong> Replace generic default user avatars in one line, or ship an interactive avatar gacha.
+  </p>
+  <p>
+    <strong>English</strong> | <a href="README.zh-CN.md">简体中文</a>
+  </p>
+  <p>
+    <a href="packages/avatar/README.md"><img src="https://img.shields.io/badge/npm-%40akairos%2Favatar--gacha-750EE4?logo=npm&logoColor=white" alt="@akairos/avatar-gacha" /></a>
+    <a href="https://github.com/k7airos/avatar-gacha/actions/workflows/ci.yml"><img src="https://github.com/k7airos/avatar-gacha/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+    <a href="packages/avatar/package.json"><img src="https://img.shields.io/badge/Dependencies-0-16A34A" alt="Zero Dependencies" /></a>
+    <a href="packages/avatar/src/catalog.ts"><img src="https://img.shields.io/badge/Parts-139%20%C3%97%209%20Slots-111827" alt="139 Parts across 9 Slots" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License" /></a>
+  </p>
+</div>
 
 ---
 
-## 在你的项目中使用 npm 包
+<p align="center">
+  <img src="docs/assets/showcase-hero.svg" alt="avatar-gacha hand-drawn SVG avatars across sets, rarities, shapes, and brand tints" width="100%" /><br />
+  <sub><strong>139 Hand-Drawn Parts · 7 Theme Sets · Pure SVG</strong> — Deterministic default avatars or collectible gacha characters with built-in occlusion rules</sub>
+</p>
+
+> **Core Package:** Everything powers **[`@akairos/avatar-gacha`](packages/avatar/README.md)** (`packages/avatar`) — a zero-dependency TypeScript/SVG package (`~36 kB` packed) with both a drop-in renderer (`.`) and a server-only roll engine (`./catalog`).
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/assets/preview-deterministic.svg" alt="One-line deterministic default avatars from user seeds" width="100%" /><br />
+      <sub><strong>One-Line Default Avatars</strong> · Same <code>userId</code> or <code>email</code> always produces the same avatar with zero DB storage</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/assets/preview-sets.svg" alt="7 built-in curated avatar theme sets" width="100%" /><br />
+      <sub><strong>7 Built-in Theme Sets</strong> · Cat, 5 cat breeds &amp; Winter Scarf with guaranteed set coherence</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/assets/preview-tint-shape.svg" alt="Dual square and circle shapes with dynamic brand tint" width="100%" /><br />
+      <sub><strong>Square / Circle &amp; Brand Tint</strong> · Circle crop scales &amp; closes shoulders; <code>tint</code> adapts accent shades</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/assets/preview-rarities.svg" alt="4 rarity frames with soft and hard pity thresholds" width="100%" /><br />
+      <sub><strong>4 Rarity Tiers &amp; Pity System</strong> · Fun-mode odds (55/27/13/5) with hard pity at 5 / 12 / 25 rolls</sub>
+    </td>
+  </tr>
+</table>
+
+## Quick Start (`@akairos/avatar-gacha`)
+
+Install the standalone package in any Node.js, browser, or Edge project:
 
 ```bash
 npm install @akairos/avatar-gacha
+# or: pnpm add @akairos/avatar-gacha / bun add @akairos/avatar-gacha
 ```
 
-```ts
-import { avatarDataUri } from '@akairos/avatar-gacha';
+### 1. Drop-in Deterministic Default Avatars (Zero Storage)
 
-// 同一 userId 永远生成同一只头像，零存储直接放进 <img :src="src" />
+Pass any `user.id`, `email`, or handle — identical inputs always yield the exact same avatar:
+
+```ts
+import { avatarDataUri, avatarSvg } from '@akairos/avatar-gacha';
+
+// Ready for <img src={src} /> with zero database columns
 const src = avatarDataUri(user.id, {
   shape: 'circle',
-  tint: '#3B82F6',
+  tint: '#3B82F6', // Optional: recolor default brand purple to your app's primary color
+});
+
+// Or output raw SVG string in SSR / Edge / API routes
+const svg = avatarSvg(user.email, {
+  shape: 'circle',
+  size: 128,
+  sets: ['set-cat'], // Optional: restrict to cat-themed parts
 });
 ```
 
-更多用法（SSR 直出 SVG、纯后端 `./catalog` 子路径抽取、主题套装与锁定机制）见 [packages/avatar/README.md](packages/avatar/README.md)。
+### 2. Interactive Gacha & Slot Locking (~180 B JSON Storage)
 
----
+Store only the compact `spec` JSON (~180 bytes) in your database. Part IDs are append-only, so saved specs render permanently across upgrades:
 
-## Web 应用特性
+```ts
+// Server: import lightweight ./catalog (zero SVG art strings)
+import { AVATAR_FUN_RARITY_WEIGHTS, rollAvatarSpec } from '@akairos/avatar-gacha/catalog';
 
-- **低门槛爽抽体验**：进来即送 50 次抽取，跨自然日回访自动补满至 30 次；55 / 27 / 13 / 5 趣味稀有度分布 + 软/硬保底机制（史诗 ≤ 12 抽、传说 ≤ 25 抽必出）。
-- **9 槽锁定 & 套装池**：支持单行点击锁定、一键全部解锁（普通/稀有锁定免费，史诗/传说仅 +1 次）；可选猫猫、五大猫品种及冬日围巾主题套装，保底带出兼容套装部件。
-- **双形态与幸运色**：支持方形 / 圆形实时预览、自定义幸运色染色、1024px PNG / 原样 SVG 一键导出。
-- **会话历史胶片 & 藏品分享**：保留本次会话最近 10 次抽取方便对比；每次抽取生成只读分享页 `/r/<id>/`，展示九大部件配方并支持 1 天内分享。
-- **交互式部件图鉴**：支持按稀有度筛选、方/圆切换、套装随机示例刷新，点击任意部件弹出放大试穿灯箱。
-- **增长与共创（可选）**：支持邀请码裂变与 GitHub OAuth 登录持久化；部件署名登记在 `app/avatar/growth.ts`。
+const spec = rollAvatarSpec({
+  seed: crypto.randomUUID(),
+  rarityWeights: AVATAR_FUN_RARITY_WEIGHTS, // { common: 55, rare: 27, epic: 13, legendary: 5 }
+  setIds: ['set-cat'],
+  setGuarantee: 2, // Guarantees at least 2 compatible set parts per roll
+  locked: { face: 'face-cat' },
+  pity: { dryRare: 3, dryEpic: 8, dryLegendary: 15, rareAt: 5, epicAt: 12, legendaryAt: 25 },
+});
+```
 
----
+```ts
+// Client / SSR: render the stored spec to SVG or Data URI
+import { avatarToDataUri, renderAvatar } from '@akairos/avatar-gacha';
 
-## 本地开发
+const svg = renderAvatar(spec, {
+  shape: 'circle',
+  size: 128,
+  frame: true,
+  tint: '#3B82F6',
+});
 
-需要 Node.js ≥ 20 与 pnpm 10。
+const dataUri = avatarToDataUri(svg);
+```
+
+### Entrypoint Architecture
+
+| Import Path | Payload | Purpose |
+| --- | --- | --- |
+| `@akairos/avatar-gacha` | Full renderer + catalog | Client components, SSR, static SVG / Data URI generation (`generateAvatar`, `avatarSvg`, `avatarDataUri`, `renderAvatar`) |
+| `@akairos/avatar-gacha/catalog` | Metadata & roll logic only | Pure backend rolling, slot locking, validation & odds checks with zero SVG strings (`rollAvatarSpec`, `AVATAR_PARTS`, `AVATAR_SETS`) |
+
+See [`packages/avatar/README.md`](packages/avatar/README.md) for the full options & TypeScript API reference.
+
+## Why `avatar-gacha`?
+
+Most apps fall back to geometric identicons, two-letter monogram circles, or external HTTP avatar APIs. `@akairos/avatar-gacha` gives user accounts genuine personality without network calls or runtime bloat:
+
+| Dimension | `@akairos/avatar-gacha` | Identicons / Monograms | Hosted Avatar APIs |
+| --- | --- | --- | --- |
+| **Runtime & Deps** | Zero dependencies, pure TypeScript string SVG (`~36 kB` packed) | Lightweight, repetitive geometry | External HTTP request per avatar load |
+| **Visual Character** | **139** illustrated parts with occlusion guards (zero clipping glitches) | Abstract grids or plain text initials | Fixed presets, harder to customize |
+| **Privacy & Offline** | 100% local & deterministic (`FNV-1a` + `Mulberry32`) | Local | Leaks user identifiers or hits rate limits |
+| **Brand & Shape Fit** | Native square & circle framing + 4-shade dynamic `tint` derivation | Basic palette | Limited or paid styling |
+| **Engagement Loop** | Built-in rarity tiers, soft/hard pity, slot locking & theme sets | None | Static only |
+| **License** | **MIT** | Varies | Commercial / SaaS restrictions |
+
+## Catalog & Theme Sets
+
+The library ships **139 hand-drawn parts** across **9 slots** and **4 rarity tiers** (`common`: 73, `rare`: 36, `epic`: 17, `legendary`: 13):
+
+| Slot | Prefix | Count | Role in Composition |
+| --- | --- | :---: | --- |
+| `bg` | `bg-` | 15 | Backdrop patterns (grid, terminal, polka, starfield, sunrise, etc.) |
+| `palette` | `pal-` | 19 | Coordinated skin, ink, hair, shirt, cheek & accent colors |
+| `face` | `face-` | 11 | Head silhouette (human & feline bases) |
+| `eyes` | `eyes-` | 19 | Expressions & breed-specific eyes |
+| `brows` | `brows-` | 7 | Brow posture & mood |
+| `mouth` | `mouth-` | 12 | Expressions, smiles, meows & accessories |
+| `hair` | `hair-` | 20 | Layered back + front hairstyles & cat fur tufts |
+| `accessory` | `acc-` | 21 | Glasses, VR visor, headphones, red scarf, cyber globes, bell |
+| `effect` | `fx-` | 15 | Halos, crown, code lines, music notes, rainbow, sparkles |
+
+### Built-in Theme Sets (`sets` / `setIds`)
+
+| Set ID | Name | Core + Extras | Highlights |
+| --- | --- | :---: | --- |
+| `set-cat` | Cat | 10 + 0 | Complete feline faces, beast eyes, cat mouth & all 5 breed palettes |
+| `set-cat-tabby` | Tabby | 3 + 2 | Warm tabby stripes palette, ear tufts & matching eyes |
+| `set-cat-blue` | Blue | 3 + 2 | British Shorthair slate-blue palette, fur & eyes |
+| `set-cat-ragdoll` | Ragdoll | 3 + 2 | Cream-and-seal Ragdoll markings with blue eyes |
+| `set-cat-siamese` | Siamese | 3 + 2 | Classic pointed Siamese coat, tuft & almond eyes |
+| `set-cat-calico` | Calico | 3 + 2 | Tri-color Calico patches, matching fur & bright eyes |
+| `set-winter-scarf` | Winter Scarf | 5 + 0 | Cozy cream palette, round cheeks, brown bob & signature red scarf |
+
+## Interactive Web App (Nuxt 4 Playground)
+
+The root workspace hosts a zero-signup **avatar gacha showcase web app** built with Nuxt 4, `@akairos/design`, and single-node SQLite (`better-sqlite3`):
+
+| Area | Highlights |
+| --- | --- |
+| **Low-Friction Economy** | **50** starter rolls on arrival; daily auto-refill to **30**; `55 / 27 / 13 / 5` fun odds with soft/hard pity (`Rare ≤ 5`, `Epic ≤ 12`, `Legendary ≤ 25`) |
+| **9-Slot Lock & Sets** | Click any trait row to lock/unlock (`common`/`rare` lock free, `epic`/`legendary` `+1` roll cost), plus one-click unlock all and theme set chips |
+| **Dual Export & Tint** | Live Square/Circle switcher, custom `#RRGGBB` lucky tint picker, one-click `1024px` PNG & crisp raw SVG export |
+| **History & Share Card** | Session filmstrip keeps the last 10 pulls for comparison; every roll generates a 1-day read-only share card (`/r/<id>/`) with full 9-slot recipe |
+| **Part Gallery & Growth** | Filterable 139-part catalog with lightbox try-on preview & set shuffler; optional invite claim bonus and GitHub OAuth account persistence |
+
+### Repository Structure
+
+```text
+avatar-gacha/
+├── packages/avatar/          # @akairos/avatar-gacha zero-dependency npm package
+│   ├── src/                  # catalog.ts, parts.ts, render.ts, roll.ts, rng.ts, entrypoints
+│   └── catalog.snapshot.json # Append-only compatibility snapshot verified by Vitest
+├── app/                      # Nuxt 4 frontend (AvatarRoller, PartGallery, ShareCard, composables)
+├── server/                   # Guest cookie auth, CSRF, rate limit, SQLite ledger, invite & OAuth APIs
+├── docs/assets/              # Deterministic SVG visuals generated from @akairos/avatar-gacha
+├── scripts/                  # Asset generation, part preview, set odds balance & snapshot scripts
+└── tests/                    # 361 Vitest specs (part rendering, occlusion rules, pity & odds balance)
+```
+
+## Local Development
+
+**Prerequisites:** Node.js `>= 20` and `pnpm` `10`.
 
 ```bash
 pnpm install
 cp .env.example .env
-pnpm dev          # 启动本地开发服务：http://localhost:4599
+pnpm dev          # Start Nuxt 4 dev server at http://localhost:4599
 ```
 
-常用命令：
+### Common Commands
 
 ```bash
-pnpm test                         # 编译子包并运行全部 Vitest 测试（357 个用例）
-pnpm build                        # 构建子包与 Nuxt 4 生产产物
-pnpm build:pkg                    # 仅编译 packages/avatar
-pnpm dev:topup [次数]             # 本地调试：为访客账本充值并重置今日限额
-node scripts/regen-snapshot.ts    # 修改部件目录后重新生成 catalog.snapshot.json
-node scripts/preview-part.ts <id> # 生成单部件双形态随机组合预览页（preview/）
-node scripts/report-set-odds.ts   # 检查套装概率平衡
+pnpm test                           # Build @akairos/avatar-gacha and run all 361 Vitest tests
+pnpm build                          # Build npm package and Nuxt 4 production output
+pnpm build:pkg                      # Build packages/avatar only
+pnpm dev:topup [count]              # Dev helper: top up guest roll balance & reset daily cap
+node scripts/regen-snapshot.ts      # Regenerate packages/avatar/catalog.snapshot.json after catalog edits
+node scripts/preview-part.ts <id>   # Generate square/circle random-combo preview HTML in preview/
+node scripts/report-set-odds.ts     # Audit Monte Carlo odds balance across theme sets
+node scripts/gen-readme-assets.ts   # Regenerate docs/assets/*.svg showcase graphics
 ```
 
----
+### Environment Variables
 
-## 环境变量
+Copy `.env.example` to `.env`. All external integrations are disabled by default and never block local runs:
 
-复制 `.env.example` 为 `.env`，所有外部集成均默认关闭且不影响本地试玩：
-
-| 变量 | 说明 |
+| Variable | Description |
 | --- | --- |
-| `NUXT_PUBLIC_SITE_URL` | 站点对外地址，CSRF / Origin / OAuth 回调校验依赖它（默认 `http://localhost:4599`） |
-| `NUXT_AVATAR_DATA_DIR` | SQLite 数据库目录，默认项目内 `.data` |
-| `NUXT_AVATAR_TRUSTED_PROXIES` | 可信反向代理的精确 IP 或 IPv4 网段，逗号分隔；直连留空 |
-| `NUXT_AVATAR_MAX_DB_MB` | SQLite 主库上限（MiB），默认 `512` |
-| `NUXT_GITHUB_CLIENT_ID` / `NUXT_GITHUB_CLIENT_SECRET` | 可选：GitHub OAuth App 凭据，配置后显示登录入口 |
-| `NUXT_PUBLIC_PULSE_HOST` / `NUXT_PUBLIC_PULSE_WEBSITE_ID` | 可选：统计接入配置，留空时静默禁用 |
+| `NUXT_PUBLIC_SITE_URL` | Public site origin used for CSRF, Origin checks & OAuth callbacks (default `http://localhost:4599`) |
+| `NUXT_AVATAR_DATA_DIR` | SQLite storage directory (default `.data`) |
+| `NUXT_AVATAR_TRUSTED_PROXIES` | Comma-separated exact IPs or IPv4 CIDRs for reverse proxy rate limiting; leave blank for direct connections |
+| `NUXT_AVATAR_MAX_DB_MB` | Maximum SQLite database size in MiB (default `512`) |
+| `NUXT_GITHUB_CLIENT_ID` / `NUXT_GITHUB_CLIENT_SECRET` | Optional GitHub OAuth App credentials to enable sign-in persistence |
+| `NUXT_PUBLIC_PULSE_HOST` / `NUXT_PUBLIC_PULSE_WEBSITE_ID` | Optional analytics configuration; silently disabled when unset |
+
+## Contributing
+
+Contributions of new hand-drawn SVG parts, curated theme sets, or generator improvements are warmly welcome!
+
+- Keep the `128×128` flat-fill + `3px` ink stroke style inside the circle-safe radius (`R ≤ 52` around `(64, 60)`).
+- Never delete or rename existing part IDs; always declare `allow` rules for occlusion-safe combinations.
+- Run `pnpm build:pkg && node scripts/regen-snapshot.ts && pnpm test` before opening a PR.
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the complete authoring checklist and attribution guide.
+
+<p align="center">
+  <a href="packages/avatar/README.md"><img src="https://img.shields.io/badge/Package-%40akairos%2Favatar--gacha-750EE4" alt="@akairos/avatar-gacha" /></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-Welcome-16A34A" alt="PRs Welcome" /></a>
+  <a href="https://github.com/k7airos/avatar-gacha/issues"><img src="https://img.shields.io/badge/Issues-GitHub-111827" alt="GitHub Issues" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License" /></a>
+</p>
 
 ---
-
-## 参与贡献
-
-欢迎提交 PR 贡献新的手绘 SVG 部件或主题套装，具体规范与预览自测流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## License
 
-[MIT](LICENSE)
+Licensed under the **MIT License** — see [`LICENSE`](LICENSE).

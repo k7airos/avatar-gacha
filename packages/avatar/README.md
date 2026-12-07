@@ -1,51 +1,69 @@
-# `@akairos/avatar-gacha`
-
-零依赖的手绘风格 SVG 头像生成器，让任何带有用户体系的站点都能**一行替代丑陋的默认头像**，也支持做成可交互的扭蛋换装体验。
-
-- **零依赖 & 轻量**：全纯 TypeScript / SVG 字符串拼接，无 Canvas / 字体 / DOM 运行时依赖，浏览器、Node.js、Cloudflare Workers / Edge 通用。
-- **一行生成默认头像（零存储）**：内置 FNV-1a + Mulberry32 确定性 PRNG，传入任意 `userId` / `email` / `username`，永远产出同一只风格统一、细节丰富的头像。
-- **137+ 个手绘部件 × 9 大槽位**（当前 **139** 个）：背景、配色、脸型、眼睛、眉毛、嘴巴、发型、配饰、特效，内置遮挡兼容约束，杜绝穿模。
-- **双形态 & 品牌染色**：原生支持方形 / 圆形裁切（圆形模式自动微缩居中并闭合肩线），通过 `tint` 一键把主强调色换成宿主站品牌色。
-- **纯后端抽取子路径（`./catalog`）**：不含任何 SVG 字符串，适合服务端抽取、校验与持久化（仅需保存 ~180 字节的 `spec` JSON）。
+<div align="center">
+  <img src="https://raw.githubusercontent.com/k7airos/avatar-gacha/main/docs/assets/logo.svg" alt="@akairos/avatar-gacha Logo" width="88" height="88" />
+  <h1>@akairos/avatar-gacha</h1>
+  <p>
+    <strong>Zero-dependency hand-drawn SVG avatar generator &amp; gacha roll engine.</strong><br />
+    Drop-in replacement for boring default user avatars — deterministic from any <code>userId</code>, or interactive with 9-slot locking, 7 theme sets &amp; pity protection.
+  </p>
+  <p>
+    <a href="https://github.com/k7airos/avatar-gacha#readme">GitHub (EN)</a> | <a href="https://github.com/k7airos/avatar-gacha/blob/main/README.zh-CN.md">简体中文</a>
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/Dependencies-0-16A34A" alt="Zero Dependencies" />
+    <img src="https://img.shields.io/badge/Parts-139%20%C3%97%209%20Slots-111827" alt="139 Parts across 9 Slots" />
+    <img src="https://img.shields.io/badge/Types-TypeScript-3178C6" alt="TypeScript Included" />
+    <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License" />
+  </p>
+</div>
 
 ---
 
-## 安装
+<p align="center">
+  <img src="https://raw.githubusercontent.com/k7airos/avatar-gacha/main/docs/assets/showcase-hero.svg" alt="@akairos/avatar-gacha avatar showcase" width="100%" />
+</p>
+
+## Highlights
+
+- **Zero Runtime Dependencies (~36 kB packed)**: Pure TypeScript string-composed SVG. Works identically in browsers, Node.js, Bun, Deno, and Cloudflare Workers / Edge runtimes with no Canvas or DOM required.
+- **One-Line Deterministic Avatars**: Built-in `FNV-1a + Mulberry32` PRNG maps any `userId`, `email`, or username to the exact same illustrated avatar with zero database storage.
+- **139 Hand-Drawn Parts × 9 Slots**: `bg` (15), `palette` (19), `face` (11), `eyes` (19), `brows` (7), `mouth` (12), `hair` (20), `accessory` (21), and `effect` (15) with bidirectional occlusion compatibility guards.
+- **Dual Shape & Dynamic Brand Tint**: Supports both `square` and `circle` output (circular crop scales composition and closes shoulder strokes) plus 4-shade dynamic `tint` derivation from any `#RRGGBB` hex color.
+- **Lightweight Server Subpath (`./catalog`)**: Ships roll logic, theme sets, rarity weights, and metadata with **zero SVG strings** so backends only store a ~180-byte JSON `spec`.
+
+## Install
 
 ```bash
 npm install @akairos/avatar-gacha
-# or pnpm add @akairos/avatar-gacha / bun add @akairos/avatar-gacha
+# or: pnpm add @akairos/avatar-gacha / bun add @akairos/avatar-gacha
 ```
 
----
+## Usage 1: Deterministic Default Avatars (Zero Storage)
 
-## 用法 1：一行替代用户默认头像（无需改数据库）
+Replace default initials or identicons with one function call:
 
 ```ts
 import { avatarDataUri, avatarSvg } from '@akairos/avatar-gacha';
 
-// 1. 直接放进 <img :src="src" />，相同 userId 永远得到同一只头像
+// 1. Direct Data URI for <img src={src} /> — identical userId always gives the same avatar
 const src = avatarDataUri(user.id, {
   shape: 'circle',
-  tint: '#3B82F6', // 可选：把默认强调色换成你站点的品牌色
+  tint: '#3B82F6', // Optional: override default #750EE4 accents with your brand color
 });
 
-// 2. 在 SSR / API 接口中直出 SVG 字符串
+// 2. Raw SVG string for SSR, API endpoints, or inline rendering
 const svg = avatarSvg(user.email, {
   shape: 'circle',
   size: 128,
-  sets: ['set-cat'], // 可选：宠物/社区场景限定为猫系主题
+  sets: ['set-cat'], // Optional: restrict pool to cat-themed parts
 });
 ```
 
----
+## Usage 2: Interactive Gacha & Slot Locking (~180 B JSON)
 
-## 用法 2：接入「换一只 / 锁部件」头像扭蛋（仅存 ~180B JSON）
-
-把抽取到的 `spec` JSON 存在用户表的 `avatar_spec` 字段即可；部件编号只增不删，历史头像永久可渲染。
+Roll a lightweight `spec` on the server via `@akairos/avatar-gacha/catalog`, persist the JSON string in your database, and render it anywhere on demand. Part IDs are append-only and never deleted or renamed.
 
 ```ts
-// 服务端：只引入轻量 ./catalog（不含 SVG 字符串）
+// Server-side: lightweight ./catalog subpath (no SVG strings bundled)
 import {
   AVATAR_FUN_RARITY_WEIGHTS,
   rollAvatarSpec,
@@ -55,55 +73,77 @@ const spec = rollAvatarSpec({
   seed: crypto.randomUUID(),
   rarityWeights: AVATAR_FUN_RARITY_WEIGHTS, // 55 / 27 / 13 / 5
   setIds: ['set-cat'],
-  setGuarantee: 2, // 选套装时至少保底命中 2 个兼容本套部件
-  locked: { face: 'face-cat' }, // 可选：锁定用户喜欢的部件
-  pity: { dryRare: 3, dryEpic: 8, dryLegendary: 15, rareAt: 5, epicAt: 12, legendaryAt: 25 },
+  setGuarantee: 2, // Ensure at least 2 compatible parts from the selected set(s)
+  locked: { face: 'face-cat' }, // Optional: keep user-locked slot IDs
+  pity: {
+    dryRare: 3,
+    dryEpic: 8,
+    dryLegendary: 15,
+    rareAt: 5,
+    epicAt: 12,
+    legendaryAt: 25,
+  },
 });
 ```
 
 ```ts
-// 前端或 SSR：把保存的 spec 渲染为 SVG / Data URI
+// Client or SSR: render the persisted spec into SVG or Data URI
 import { avatarToDataUri, renderAvatar } from '@akairos/avatar-gacha';
 
 const svg = renderAvatar(spec, {
   shape: 'circle',
   size: 128,
-  frame: false, // 默认头像可关闭稀有度边框更清爽
+  frame: false, // Optional: hide rarity border for cleaner profile avatars
   tint: '#3B82F6',
 });
 
 const dataUri = avatarToDataUri(svg);
 ```
 
----
+## API Reference
 
-## 配置项一览
+### `generateAvatar(seed, options?)` / `avatarSvg` / `avatarDataUri`
 
-### `generateAvatar(seed, options)` / `avatarSvg` / `avatarDataUri`
+`generateAvatar(seed, options)` returns `{ spec, svg, dataUri }`. `avatarSvg` and `avatarDataUri` return the `.svg` string and `.dataUri` string directly.
 
-| 参数 | 类型 | 默认值 | 说明 |
+| Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `shape` | `'square' \| 'circle'` | `'square'` | 方形或圆形裁切输出 |
-| `size` | `number` | `undefined` | 输出 SVG `width` / `height`（不传随容器自适应） |
-| `tint` | `string` | `'#750EE4'` | `#RRGGBB` 十六进制颜色，派生浅/中/深色替换默认强调色 |
-| `frame` | `boolean` | `false` (`generateAvatar`) / `true` (`renderAvatar`) | 是否绘制稀有度外框 |
-| `sets` | `string[]` | `undefined` | 限定主题套装池（见下表） |
-| `member` | `boolean` | `true` | 是否允许会员专属部件出现 |
-| `rarityWeights` | `Record<AvatarRarity, number>` | `AVATAR_FUN_RARITY_WEIGHTS` | 自定义四档稀有度权重 |
-| `setGuarantee` | `number` | `sets?.length ? 2 : 0` | 选套装时保底命中的本套兼容部件数 |
-| `title` | `string` | `undefined` | 无障碍 `<title>` 标签 |
-| `clipId` | `string` | `'avatar-circle'` | 圆形 `<clipPath>` DOM id（同页多头像建议按 id 区分） |
+| `shape` | `'square' \| 'circle'` | `'square'` | Square frame or circular clipped & scaled composition |
+| `size` | `number` | `undefined` | Explicit SVG `width` / `height` in px (responsive when omitted) |
+| `tint` | `string` | `'#750EE4'` | `#RRGGBB` hex color derived into 4 accent shades |
+| `frame` | `boolean` | `false` (`generateAvatar`) / `true` (`renderAvatar`) | Draw the rarity border around the avatar |
+| `sets` | `string[]` | `undefined` | Restrict/boost compatible parts from theme set IDs |
+| `member` | `boolean` | `true` | Include member-flagged parts in the roll pool |
+| `rarityWeights` | `Record<AvatarRarity, number>` | `AVATAR_FUN_RARITY_WEIGHTS` | Custom weights for `common` / `rare` / `epic` / `legendary` |
+| `setGuarantee` | `number` | `sets?.length ? 2 : 0` | Minimum compatible set parts guaranteed when `sets` is non-empty |
+| `title` | `string` | `undefined` | Adds `<title>` and `role="img"` for accessibility |
+| `clipId` | `string` | `'avatar-circle'` | `<clipPath>` DOM ID used in `circle` mode (pass unique IDs when embedding inline SVGs) |
 
-### 内置主题套装（`sets`）
+### `rollAvatarSpec(options?)` (`@akairos/avatar-gacha/catalog`)
 
-- `set-cat`：猫猫套（全品种猫元素集合）
-- `set-cat-tabby`：狸花猫套
-- `set-cat-blue`：蓝猫套
-- `set-cat-ragdoll`：布偶猫套
-- `set-cat-siamese`：暹罗猫套
-- `set-cat-calico`：三花猫套
-- `set-winter-scarf`：冬日围巾套
+| Option | Type | Description |
+| --- | --- | --- |
+| `seed` | `string \| number` | Deterministic seed string/number, or omit for `Math.random` |
+| `locked` | `Partial<Record<AvatarSlot, string>>` | Slot overrides locked by the user (verified for compatibility) |
+| `avoid` | `Partial<Record<AvatarSlot, string>>` | Previous roll parts to avoid repeating back-to-back |
+| `pity` | `AvatarPityInput` | Streak counters (`dryRare`, `dryEpic`, `dryLegendary`) & hard thresholds (`rareAt`, `epicAt`, `legendaryAt`) |
+| `setIds` | `string[]` | Theme set IDs to sample from |
+| `setGuarantee` | `number` | Guaranteed compatible set parts per roll |
+| `rarityWeights` | `Record<AvatarRarity, number>` | Rarity distribution (`AVATAR_FUN_RARITY_WEIGHTS` or `AVATAR_RARITY_WEIGHTS`) |
+| `member` | `boolean` | Whether member parts can be rolled |
+
+### Built-in Theme Sets
+
+| Set ID | Label | Parts (Core + Extras) |
+| --- | --- | :---: |
+| `set-cat` | Cat | 10 + 0 |
+| `set-cat-tabby` | Tabby | 3 + 2 |
+| `set-cat-blue` | Blue | 3 + 2 |
+| `set-cat-ragdoll` | Ragdoll | 3 + 2 |
+| `set-cat-siamese` | Siamese | 3 + 2 |
+| `set-cat-calico` | Calico | 3 + 2 |
+| `set-winter-scarf` | Winter Scarf | 5 + 0 |
 
 ## License
 
-MIT
+MIT — [k7airos/avatar-gacha](https://github.com/k7airos/avatar-gacha)
