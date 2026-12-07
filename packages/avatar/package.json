@@ -1,0 +1,47 @@
+{
+  "name": "@akairos/avatar-gacha",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Deterministic & gacha-style hand-drawn SVG avatar generator with theme sets, rarity tiers, and zero dependencies.",
+  "keywords": [
+    "avatar",
+    "svg",
+    "avatar-generator",
+    "deterministic-avatar",
+    "gacha",
+    "user-avatar",
+    "zero-dependency"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/k7airos/avatar-gacha.git",
+    "directory": "packages/avatar"
+  },
+  "homepage": "https://github.com/k7airos/avatar-gacha#readme",
+  "bugs": {
+    "url": "https://github.com/k7airos/avatar-gacha/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./catalog": {
+      "types": "./dist/catalog-entry.d.ts",
+      "import": "./dist/catalog-entry.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  }
+}

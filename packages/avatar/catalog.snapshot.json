@@ -1,0 +1,1379 @@
+{
+  "v": 6,
+  "rarities": [
+    "common",
+    "rare",
+    "epic",
+    "legendary"
+  ],
+  "rarityWeights": {
+    "common": 80,
+    "rare": 15,
+    "epic": 4,
+    "legendary": 1
+  },
+  "rarityFactor": {
+    "common": 1,
+    "rare": 0.25,
+    "epic": 0.08,
+    "legendary": 0.04
+  },
+  "slots": [
+    "bg",
+    "palette",
+    "face",
+    "eyes",
+    "brows",
+    "mouth",
+    "hair",
+    "accessory",
+    "effect"
+  ],
+  "parts": [
+    {
+      "id": "bg-mist",
+      "slot": "bg",
+      "rarity": "common"
+    },
+    {
+      "id": "bg-note",
+      "slot": "bg",
+      "rarity": "common"
+    },
+    {
+      "id": "bg-lilac",
+      "slot": "bg",
+      "rarity": "common"
+    },
+    {
+      "id": "bg-grid",
+      "slot": "bg",
+      "rarity": "common"
+    },
+    {
+      "id": "bg-polka",
+      "slot": "bg",
+      "rarity": "common"
+    },
+    {
+      "id": "bg-stripes",
+      "slot": "bg",
+      "rarity": "common"
+    },
+    {
+      "id": "bg-marker",
+      "slot": "bg",
+      "rarity": "rare"
+    },
+    {
+      "id": "bg-editor",
+      "slot": "bg",
+      "rarity": "rare"
+    },
+    {
+      "id": "bg-press",
+      "slot": "bg",
+      "rarity": "rare",
+      "member": true
+    },
+    {
+      "id": "bg-press-marker",
+      "slot": "bg",
+      "rarity": "rare",
+      "member": true
+    },
+    {
+      "id": "bg-blocks",
+      "slot": "bg",
+      "rarity": "epic"
+    },
+    {
+      "id": "bg-terminal",
+      "slot": "bg",
+      "rarity": "epic"
+    },
+    {
+      "id": "bg-starfield",
+      "slot": "bg",
+      "rarity": "legendary"
+    },
+    {
+      "id": "bg-sunrise",
+      "slot": "bg",
+      "rarity": "legendary"
+    },
+    {
+      "id": "bg-deep-sea",
+      "slot": "bg",
+      "rarity": "rare"
+    },
+    {
+      "id": "pal-note",
+      "slot": "palette",
+      "rarity": "common"
+    },
+    {
+      "id": "pal-lilac",
+      "slot": "palette",
+      "rarity": "common"
+    },
+    {
+      "id": "pal-marker",
+      "slot": "palette",
+      "rarity": "common"
+    },
+    {
+      "id": "pal-mist",
+      "slot": "palette",
+      "rarity": "common"
+    },
+    {
+      "id": "pal-mint",
+      "slot": "palette",
+      "rarity": "common"
+    },
+    {
+      "id": "pal-sky",
+      "slot": "palette",
+      "rarity": "common"
+    },
+    {
+      "id": "pal-soft-pastel",
+      "slot": "palette",
+      "rarity": "common"
+    },
+    {
+      "id": "pal-cream-soft",
+      "slot": "palette",
+      "rarity": "common"
+    },
+    {
+      "id": "pal-winter-scarf",
+      "slot": "palette",
+      "rarity": "common"
+    },
+    {
+      "id": "pal-ink",
+      "slot": "palette",
+      "rarity": "rare"
+    },
+    {
+      "id": "pal-coral",
+      "slot": "palette",
+      "rarity": "rare"
+    },
+    {
+      "id": "pal-deep-blue",
+      "slot": "palette",
+      "rarity": "rare"
+    },
+    {
+      "id": "pal-brand",
+      "slot": "palette",
+      "rarity": "epic"
+    },
+    {
+      "id": "pal-gold",
+      "slot": "palette",
+      "rarity": "legendary"
+    },
+    {
+      "id": "pal-cat-tabby",
+      "slot": "palette",
+      "rarity": "common",
+      "allow": {
+        "face": [
+          "face-cat",
+          "face-cat-plain",
+          "face-round",
+          "face-square",
+          "face-block",
+          "face-capsule",
+          "face-wide",
+          "face-egg"
+        ],
+        "mouth": [
+          "mouth-meow",
+          "mouth-cat",
+          "mouth-smile",
+          "mouth-flat",
+          "mouth-o",
+          "mouth-whistle",
+          "mouth-smirk"
+        ]
+      }
+    },
+    {
+      "id": "pal-cat-blue",
+      "slot": "palette",
+      "rarity": "common",
+      "allow": {
+        "face": [
+          "face-cat",
+          "face-cat-plain",
+          "face-round",
+          "face-square",
+          "face-block",
+          "face-capsule",
+          "face-wide",
+          "face-egg"
+        ],
+        "mouth": [
+          "mouth-meow",
+          "mouth-cat",
+          "mouth-smile",
+          "mouth-flat",
+          "mouth-o",
+          "mouth-whistle",
+          "mouth-smirk"
+        ]
+      }
+    },
+    {
+      "id": "pal-cat-ragdoll",
+      "slot": "palette",
+      "rarity": "common",
+      "allow": {
+        "face": [
+          "face-cat",
+          "face-cat-plain",
+          "face-round",
+          "face-square",
+          "face-block",
+          "face-capsule",
+          "face-wide",
+          "face-egg"
+        ],
+        "mouth": [
+          "mouth-meow",
+          "mouth-cat",
+          "mouth-smile",
+          "mouth-flat",
+          "mouth-o",
+          "mouth-whistle",
+          "mouth-smirk"
+        ]
+      }
+    },
+    {
+      "id": "pal-cat-siamese",
+      "slot": "palette",
+      "rarity": "common",
+      "allow": {
+        "face": [
+          "face-cat",
+          "face-cat-plain",
+          "face-round",
+          "face-square",
+          "face-block",
+          "face-capsule",
+          "face-wide",
+          "face-egg"
+        ],
+        "mouth": [
+          "mouth-meow",
+          "mouth-cat",
+          "mouth-smile",
+          "mouth-flat",
+          "mouth-o",
+          "mouth-whistle",
+          "mouth-smirk"
+        ]
+      }
+    },
+    {
+      "id": "pal-cat-calico",
+      "slot": "palette",
+      "rarity": "common",
+      "allow": {
+        "face": [
+          "face-cat",
+          "face-cat-plain",
+          "face-round",
+          "face-square",
+          "face-block",
+          "face-capsule",
+          "face-wide",
+          "face-egg"
+        ],
+        "mouth": [
+          "mouth-meow",
+          "mouth-cat",
+          "mouth-smile",
+          "mouth-flat",
+          "mouth-o",
+          "mouth-whistle",
+          "mouth-smirk"
+        ]
+      }
+    },
+    {
+      "id": "face-round",
+      "slot": "face",
+      "rarity": "common"
+    },
+    {
+      "id": "face-square",
+      "slot": "face",
+      "rarity": "common"
+    },
+    {
+      "id": "face-block",
+      "slot": "face",
+      "rarity": "common"
+    },
+    {
+      "id": "face-capsule",
+      "slot": "face",
+      "rarity": "common"
+    },
+    {
+      "id": "face-wide",
+      "slot": "face",
+      "rarity": "common"
+    },
+    {
+      "id": "face-egg",
+      "slot": "face",
+      "rarity": "common"
+    },
+    {
+      "id": "face-shield",
+      "slot": "face",
+      "rarity": "rare"
+    },
+    {
+      "id": "face-jaw",
+      "slot": "face",
+      "rarity": "rare"
+    },
+    {
+      "id": "face-plump",
+      "slot": "face",
+      "rarity": "common"
+    },
+    {
+      "id": "face-cat",
+      "slot": "face",
+      "rarity": "legendary",
+      "weight": 1
+    },
+    {
+      "id": "face-cat-plain",
+      "slot": "face",
+      "rarity": "common",
+      "weight": 0.35,
+      "allow": {
+        "eyes": [
+          "eyes-cat-tabby",
+          "eyes-cat-blue",
+          "eyes-cat-ragdoll",
+          "eyes-cat-siamese",
+          "eyes-cat-calico",
+          "eyes-beast",
+          "eyes-dot",
+          "eyes-happy",
+          "eyes-square",
+          "eyes-oval",
+          "eyes-sleepy",
+          "eyes-big",
+          "eyes-line"
+        ],
+        "hair": [
+          "hair-none",
+          "hair-cat-tabby",
+          "hair-cat-blue",
+          "hair-cat-ragdoll",
+          "hair-cat-siamese",
+          "hair-cat-calico",
+          "hair-crop",
+          "hair-bob",
+          "hair-swoop",
+          "hair-long",
+          "hair-curls"
+        ],
+        "brows": [
+          "brows-none",
+          "brows-flat",
+          "brows-arch",
+          "brows-dots"
+        ]
+      }
+    },
+    {
+      "id": "eyes-dot",
+      "slot": "eyes",
+      "rarity": "common"
+    },
+    {
+      "id": "eyes-happy",
+      "slot": "eyes",
+      "rarity": "common"
+    },
+    {
+      "id": "eyes-square",
+      "slot": "eyes",
+      "rarity": "common"
+    },
+    {
+      "id": "eyes-oval",
+      "slot": "eyes",
+      "rarity": "common"
+    },
+    {
+      "id": "eyes-sleepy",
+      "slot": "eyes",
+      "rarity": "common"
+    },
+    {
+      "id": "eyes-big",
+      "slot": "eyes",
+      "rarity": "common"
+    },
+    {
+      "id": "eyes-round-brown",
+      "slot": "eyes",
+      "rarity": "rare"
+    },
+    {
+      "id": "eyes-line",
+      "slot": "eyes",
+      "rarity": "common"
+    },
+    {
+      "id": "eyes-wink",
+      "slot": "eyes",
+      "rarity": "rare"
+    },
+    {
+      "id": "eyes-cross",
+      "slot": "eyes",
+      "rarity": "rare"
+    },
+    {
+      "id": "eyes-offset-dot",
+      "slot": "eyes",
+      "rarity": "rare"
+    },
+    {
+      "id": "eyes-star",
+      "slot": "eyes",
+      "rarity": "epic"
+    },
+    {
+      "id": "eyes-heart",
+      "slot": "eyes",
+      "rarity": "epic"
+    },
+    {
+      "id": "eyes-beast",
+      "slot": "eyes",
+      "rarity": "legendary",
+      "weight": 1
+    },
+    {
+      "id": "eyes-cat-tabby",
+      "slot": "eyes",
+      "rarity": "common",
+      "weight": 1,
+      "allow": {
+        "palette": [
+          "pal-cat-tabby"
+        ],
+        "face": [
+          "face-cat",
+          "face-cat-plain",
+          "face-round",
+          "face-square",
+          "face-block",
+          "face-capsule",
+          "face-wide",
+          "face-egg"
+        ]
+      }
+    },
+    {
+      "id": "eyes-cat-blue",
+      "slot": "eyes",
+      "rarity": "common",
+      "weight": 1,
+      "allow": {
+        "palette": [
+          "pal-cat-blue"
+        ],
+        "face": [
+          "face-cat",
+          "face-cat-plain",
+          "face-round",
+          "face-square",
+          "face-block",
+          "face-capsule",
+          "face-wide",
+          "face-egg"
+        ]
+      }
+    },
+    {
+      "id": "eyes-cat-ragdoll",
+      "slot": "eyes",
+      "rarity": "common",
+      "weight": 1,
+      "allow": {
+        "palette": [
+          "pal-cat-ragdoll"
+        ],
+        "face": [
+          "face-cat",
+          "face-cat-plain",
+          "face-round",
+          "face-square",
+          "face-block",
+          "face-capsule",
+          "face-wide",
+          "face-egg"
+        ]
+      }
+    },
+    {
+      "id": "eyes-cat-siamese",
+      "slot": "eyes",
+      "rarity": "common",
+      "weight": 1,
+      "allow": {
+        "palette": [
+          "pal-cat-siamese"
+        ],
+        "face": [
+          "face-cat",
+          "face-cat-plain",
+          "face-round",
+          "face-square",
+          "face-block",
+          "face-capsule",
+          "face-wide",
+          "face-egg"
+        ]
+      }
+    },
+    {
+      "id": "eyes-cat-calico",
+      "slot": "eyes",
+      "rarity": "common",
+      "weight": 1,
+      "allow": {
+        "palette": [
+          "pal-cat-calico"
+        ],
+        "face": [
+          "face-cat",
+          "face-cat-plain",
+          "face-round",
+          "face-square",
+          "face-block",
+          "face-capsule",
+          "face-wide",
+          "face-egg"
+        ]
+      }
+    },
+    {
+      "id": "brows-none",
+      "slot": "brows",
+      "rarity": "common",
+      "weight": 1.5
+    },
+    {
+      "id": "brows-flat",
+      "slot": "brows",
+      "rarity": "common"
+    },
+    {
+      "id": "brows-arch",
+      "slot": "brows",
+      "rarity": "common"
+    },
+    {
+      "id": "brows-dots",
+      "slot": "brows",
+      "rarity": "common"
+    },
+    {
+      "id": "brows-angry",
+      "slot": "brows",
+      "rarity": "rare"
+    },
+    {
+      "id": "brows-thick",
+      "slot": "brows",
+      "rarity": "rare"
+    },
+    {
+      "id": "brows-raised",
+      "slot": "brows",
+      "rarity": "rare"
+    },
+    {
+      "id": "mouth-smile",
+      "slot": "mouth",
+      "rarity": "common"
+    },
+    {
+      "id": "mouth-flat",
+      "slot": "mouth",
+      "rarity": "common"
+    },
+    {
+      "id": "mouth-o",
+      "slot": "mouth",
+      "rarity": "common"
+    },
+    {
+      "id": "mouth-whistle",
+      "slot": "mouth",
+      "rarity": "common"
+    },
+    {
+      "id": "mouth-smirk",
+      "slot": "mouth",
+      "rarity": "common"
+    },
+    {
+      "id": "mouth-grin",
+      "slot": "mouth",
+      "rarity": "rare"
+    },
+    {
+      "id": "mouth-cat",
+      "slot": "mouth",
+      "rarity": "legendary"
+    },
+    {
+      "id": "mouth-meow",
+      "slot": "mouth",
+      "rarity": "common",
+      "weight": 0.4
+    },
+    {
+      "id": "mouth-teeth",
+      "slot": "mouth",
+      "rarity": "rare"
+    },
+    {
+      "id": "mouth-mustache",
+      "slot": "mouth",
+      "rarity": "rare"
+    },
+    {
+      "id": "mouth-tongue",
+      "slot": "mouth",
+      "rarity": "epic"
+    },
+    {
+      "id": "mouth-goldtooth",
+      "slot": "mouth",
+      "rarity": "epic"
+    },
+    {
+      "id": "hair-none",
+      "slot": "hair",
+      "rarity": "common",
+      "weight": 0.5
+    },
+    {
+      "id": "hair-crop",
+      "slot": "hair",
+      "rarity": "common"
+    },
+    {
+      "id": "hair-bob",
+      "slot": "hair",
+      "rarity": "common"
+    },
+    {
+      "id": "hair-swoop",
+      "slot": "hair",
+      "rarity": "common"
+    },
+    {
+      "id": "hair-long",
+      "slot": "hair",
+      "rarity": "common"
+    },
+    {
+      "id": "hair-curls",
+      "slot": "hair",
+      "rarity": "common"
+    },
+    {
+      "id": "hair-bun",
+      "slot": "hair",
+      "rarity": "rare"
+    },
+    {
+      "id": "hair-spiky",
+      "slot": "hair",
+      "rarity": "rare"
+    },
+    {
+      "id": "hair-ponytail",
+      "slot": "hair",
+      "rarity": "rare"
+    },
+    {
+      "id": "hair-twintails",
+      "slot": "hair",
+      "rarity": "rare"
+    },
+    {
+      "id": "hair-afro",
+      "slot": "hair",
+      "rarity": "epic"
+    },
+    {
+      "id": "hair-mohawk",
+      "slot": "hair",
+      "rarity": "epic"
+    },
+    {
+      "id": "hair-wolf",
+      "slot": "hair",
+      "rarity": "legendary",
+      "weight": 1
+    },
+    {
+      "id": "hair-bob-brown",
+      "slot": "hair",
+      "rarity": "rare"
+    },
+    {
+      "id": "hair-cloud",
+      "slot": "hair",
+      "rarity": "rare"
+    },
+    {
+      "id": "hair-cat-tabby",
+      "slot": "hair",
+      "rarity": "common",
+      "allow": {
+        "palette": [
+          "pal-cat-tabby"
+        ],
+        "face": [
+          "face-cat",
+          "face-cat-plain",
+          "face-round",
+          "face-square",
+          "face-block",
+          "face-capsule",
+          "face-wide",
+          "face-egg"
+        ]
+      }
+    },
+    {
+      "id": "hair-cat-blue",
+      "slot": "hair",
+      "rarity": "common",
+      "allow": {
+        "palette": [
+          "pal-cat-blue"
+        ],
+        "face": [
+          "face-cat",
+          "face-cat-plain",
+          "face-round",
+          "face-square",
+          "face-block",
+          "face-capsule",
+          "face-wide",
+          "face-egg"
+        ]
+      }
+    },
+    {
+      "id": "hair-cat-ragdoll",
+      "slot": "hair",
+      "rarity": "common",
+      "allow": {
+        "palette": [
+          "pal-cat-ragdoll"
+        ],
+        "face": [
+          "face-cat",
+          "face-cat-plain",
+          "face-round",
+          "face-square",
+          "face-block",
+          "face-capsule",
+          "face-wide",
+          "face-egg"
+        ]
+      }
+    },
+    {
+      "id": "hair-cat-siamese",
+      "slot": "hair",
+      "rarity": "common",
+      "allow": {
+        "palette": [
+          "pal-cat-siamese"
+        ],
+        "face": [
+          "face-cat",
+          "face-cat-plain",
+          "face-round",
+          "face-square",
+          "face-block",
+          "face-capsule",
+          "face-wide",
+          "face-egg"
+        ]
+      }
+    },
+    {
+      "id": "hair-cat-calico",
+      "slot": "hair",
+      "rarity": "common",
+      "allow": {
+        "palette": [
+          "pal-cat-calico"
+        ],
+        "face": [
+          "face-cat",
+          "face-cat-plain",
+          "face-round",
+          "face-square",
+          "face-block",
+          "face-capsule",
+          "face-wide",
+          "face-egg"
+        ]
+      }
+    },
+    {
+      "id": "acc-none",
+      "slot": "accessory",
+      "rarity": "common",
+      "weight": 5
+    },
+    {
+      "id": "acc-glasses",
+      "slot": "accessory",
+      "rarity": "common"
+    },
+    {
+      "id": "acc-round-glasses",
+      "slot": "accessory",
+      "rarity": "common"
+    },
+    {
+      "id": "acc-earring",
+      "slot": "accessory",
+      "rarity": "common"
+    },
+    {
+      "id": "acc-pencil",
+      "slot": "accessory",
+      "rarity": "common",
+      "weight": 0.8
+    },
+    {
+      "id": "acc-beanie",
+      "slot": "accessory",
+      "rarity": "common",
+      "weight": 0.5,
+      "allow": {
+        "hair": [
+          "hair-none",
+          "hair-crop",
+          "hair-bob",
+          "hair-swoop",
+          "hair-long",
+          "hair-ponytail"
+        ]
+      }
+    },
+    {
+      "id": "acc-pin",
+      "slot": "accessory",
+      "rarity": "common",
+      "weight": 1.2,
+      "member": true
+    },
+    {
+      "id": "acc-cap",
+      "slot": "accessory",
+      "rarity": "rare",
+      "allow": {
+        "hair": [
+          "hair-none",
+          "hair-crop",
+          "hair-bob",
+          "hair-swoop",
+          "hair-long",
+          "hair-ponytail"
+        ]
+      }
+    },
+    {
+      "id": "acc-headphones",
+      "slot": "accessory",
+      "rarity": "rare",
+      "allow": {
+        "hair": [
+          "hair-none",
+          "hair-crop",
+          "hair-bob",
+          "hair-swoop",
+          "hair-bun",
+          "hair-spiky",
+          "hair-afro",
+          "hair-long",
+          "hair-curls",
+          "hair-ponytail"
+        ]
+      }
+    },
+    {
+      "id": "acc-bucket",
+      "slot": "accessory",
+      "rarity": "rare",
+      "allow": {
+        "hair": [
+          "hair-none",
+          "hair-crop",
+          "hair-bob",
+          "hair-swoop",
+          "hair-long",
+          "hair-ponytail"
+        ]
+      }
+    },
+    {
+      "id": "acc-lanyard",
+      "slot": "accessory",
+      "rarity": "rare",
+      "member": true
+    },
+    {
+      "id": "acc-shades",
+      "slot": "accessory",
+      "rarity": "legendary"
+    },
+    {
+      "id": "acc-shades-gold",
+      "slot": "accessory",
+      "rarity": "legendary"
+    },
+    {
+      "id": "acc-monocle",
+      "slot": "accessory",
+      "rarity": "epic"
+    },
+    {
+      "id": "acc-vr",
+      "slot": "accessory",
+      "rarity": "epic"
+    },
+    {
+      "id": "acc-pin-gold",
+      "slot": "accessory",
+      "rarity": "epic",
+      "member": true
+    },
+    {
+      "id": "acc-bell",
+      "slot": "accessory",
+      "rarity": "legendary",
+      "weight": 1
+    },
+    {
+      "id": "acc-beret",
+      "slot": "accessory",
+      "rarity": "common",
+      "weight": 0.8,
+      "allow": {
+        "hair": [
+          "hair-none",
+          "hair-crop",
+          "hair-bob",
+          "hair-swoop",
+          "hair-long",
+          "hair-ponytail"
+        ]
+      }
+    },
+    {
+      "id": "acc-bowtie",
+      "slot": "accessory",
+      "rarity": "common",
+      "weight": 0.8,
+      "allow": {
+        "accessory": [
+          "acc-none",
+          "acc-glasses",
+          "acc-round-glasses",
+          "acc-earring",
+          "acc-pencil",
+          "acc-beanie",
+          "acc-cap",
+          "acc-headphones",
+          "acc-shades",
+          "acc-shades-gold",
+          "acc-monocle",
+          "acc-vr",
+          "acc-beret",
+          "acc-pin",
+          "acc-pin-gold",
+          "acc-bowtie"
+        ]
+      }
+    },
+    {
+      "id": "acc-scarf-red",
+      "slot": "accessory",
+      "rarity": "epic",
+      "allow": {
+        "accessory": [
+          "acc-none",
+          "acc-glasses",
+          "acc-round-glasses",
+          "acc-earring",
+          "acc-pencil",
+          "acc-beanie",
+          "acc-pin",
+          "acc-cap",
+          "acc-headphones",
+          "acc-bucket",
+          "acc-shades",
+          "acc-shades-gold",
+          "acc-monocle",
+          "acc-vr",
+          "acc-pin-gold",
+          "acc-beret",
+          "acc-scarf-red"
+        ]
+      }
+    },
+    {
+      "id": "acc-cyber-globes",
+      "slot": "accessory",
+      "rarity": "epic",
+      "allow": {
+        "hair": [
+          "hair-none",
+          "hair-crop",
+          "hair-bob",
+          "hair-swoop",
+          "hair-bun",
+          "hair-spiky",
+          "hair-afro",
+          "hair-long",
+          "hair-curls",
+          "hair-ponytail"
+        ]
+      }
+    },
+    {
+      "id": "fx-none",
+      "slot": "effect",
+      "rarity": "common",
+      "weight": 8
+    },
+    {
+      "id": "fx-bubble",
+      "slot": "effect",
+      "rarity": "common"
+    },
+    {
+      "id": "fx-heart-shape",
+      "slot": "effect",
+      "rarity": "common"
+    },
+    {
+      "id": "fx-sparkle",
+      "slot": "effect",
+      "rarity": "rare"
+    },
+    {
+      "id": "fx-code",
+      "slot": "effect",
+      "rarity": "rare"
+    },
+    {
+      "id": "fx-hello",
+      "slot": "effect",
+      "rarity": "rare"
+    },
+    {
+      "id": "fx-steam",
+      "slot": "effect",
+      "rarity": "rare"
+    },
+    {
+      "id": "fx-underline",
+      "slot": "effect",
+      "rarity": "rare"
+    },
+    {
+      "id": "fx-music",
+      "slot": "effect",
+      "rarity": "rare",
+      "weight": 1
+    },
+    {
+      "id": "fx-orbit",
+      "slot": "effect",
+      "rarity": "epic"
+    },
+    {
+      "id": "fx-bulb",
+      "slot": "effect",
+      "rarity": "epic"
+    },
+    {
+      "id": "fx-keyboard",
+      "slot": "effect",
+      "rarity": "epic",
+      "allow": {
+        "accessory": [
+          "acc-none",
+          "acc-glasses",
+          "acc-beanie",
+          "acc-cap",
+          "acc-headphones",
+          "acc-shades",
+          "acc-round-glasses",
+          "acc-earring",
+          "acc-pencil",
+          "acc-bucket",
+          "acc-monocle",
+          "acc-shades-gold",
+          "acc-vr"
+        ]
+      }
+    },
+    {
+      "id": "fx-halo",
+      "slot": "effect",
+      "rarity": "legendary",
+      "allow": {
+        "hair": [
+          "hair-none",
+          "hair-crop",
+          "hair-bob",
+          "hair-swoop",
+          "hair-long",
+          "hair-curls",
+          "hair-ponytail",
+          "hair-twintails"
+        ],
+        "accessory": [
+          "acc-none",
+          "acc-glasses",
+          "acc-pin",
+          "acc-shades",
+          "acc-shades-gold",
+          "acc-round-glasses",
+          "acc-earring",
+          "acc-pencil",
+          "acc-monocle",
+          "acc-lanyard",
+          "acc-pin-gold"
+        ]
+      }
+    },
+    {
+      "id": "fx-crown",
+      "slot": "effect",
+      "rarity": "legendary",
+      "allow": {
+        "hair": [
+          "hair-none",
+          "hair-crop",
+          "hair-bob",
+          "hair-swoop",
+          "hair-long",
+          "hair-curls",
+          "hair-ponytail",
+          "hair-twintails"
+        ],
+        "accessory": [
+          "acc-none",
+          "acc-glasses",
+          "acc-pin",
+          "acc-shades",
+          "acc-shades-gold",
+          "acc-round-glasses",
+          "acc-earring",
+          "acc-pencil",
+          "acc-monocle",
+          "acc-lanyard",
+          "acc-pin-gold"
+        ]
+      }
+    },
+    {
+      "id": "fx-rainbow",
+      "slot": "effect",
+      "rarity": "legendary",
+      "allow": {
+        "hair": [
+          "hair-none",
+          "hair-crop",
+          "hair-bob",
+          "hair-swoop",
+          "hair-long",
+          "hair-curls",
+          "hair-ponytail",
+          "hair-twintails"
+        ],
+        "accessory": [
+          "acc-none",
+          "acc-glasses",
+          "acc-pin",
+          "acc-shades",
+          "acc-shades-gold",
+          "acc-round-glasses",
+          "acc-earring",
+          "acc-pencil",
+          "acc-monocle",
+          "acc-lanyard",
+          "acc-pin-gold"
+        ]
+      }
+    }
+  ],
+  "sets": [
+    {
+      "id": "set-cat",
+      "name": {
+        "zh": "猫猫套",
+        "en": "Cat"
+      },
+      "members": [
+        "face-cat",
+        "face-cat-plain",
+        "eyes-beast",
+        "mouth-cat",
+        "mouth-meow",
+        "pal-cat-tabby",
+        "pal-cat-blue",
+        "pal-cat-ragdoll",
+        "pal-cat-siamese",
+        "pal-cat-calico"
+      ],
+      "cover": "face-cat"
+    },
+    {
+      "id": "set-cat-tabby",
+      "name": {
+        "zh": "狸花猫套",
+        "en": "Tabby"
+      },
+      "members": [
+        "pal-cat-tabby",
+        "face-cat-plain",
+        "mouth-meow"
+      ],
+      "extras": [
+        "hair-cat-tabby",
+        "eyes-cat-tabby"
+      ],
+      "cover": "pal-cat-tabby"
+    },
+    {
+      "id": "set-cat-blue",
+      "name": {
+        "zh": "蓝猫套",
+        "en": "Blue"
+      },
+      "members": [
+        "pal-cat-blue",
+        "face-cat-plain",
+        "mouth-meow"
+      ],
+      "extras": [
+        "hair-cat-blue",
+        "eyes-cat-blue"
+      ],
+      "cover": "pal-cat-blue"
+    },
+    {
+      "id": "set-cat-ragdoll",
+      "name": {
+        "zh": "布偶猫套",
+        "en": "Ragdoll"
+      },
+      "members": [
+        "pal-cat-ragdoll",
+        "face-cat-plain",
+        "mouth-meow"
+      ],
+      "extras": [
+        "hair-cat-ragdoll",
+        "eyes-cat-ragdoll"
+      ],
+      "cover": "pal-cat-ragdoll"
+    },
+    {
+      "id": "set-cat-siamese",
+      "name": {
+        "zh": "暹罗猫套",
+        "en": "Siamese"
+      },
+      "members": [
+        "pal-cat-siamese",
+        "face-cat-plain",
+        "mouth-meow"
+      ],
+      "extras": [
+        "hair-cat-siamese",
+        "eyes-cat-siamese"
+      ],
+      "cover": "pal-cat-siamese"
+    },
+    {
+      "id": "set-cat-calico",
+      "name": {
+        "zh": "三花猫套",
+        "en": "Calico"
+      },
+      "members": [
+        "pal-cat-calico",
+        "face-cat-plain",
+        "mouth-meow"
+      ],
+      "extras": [
+        "hair-cat-calico",
+        "eyes-cat-calico"
+      ],
+      "cover": "pal-cat-calico"
+    },
+    {
+      "id": "set-winter-scarf",
+      "name": {
+        "zh": "冬日围巾套",
+        "en": "Winter Scarf"
+      },
+      "members": [
+        "pal-winter-scarf",
+        "face-plump",
+        "eyes-round-brown",
+        "hair-bob-brown",
+        "acc-scarf-red"
+      ],
+      "cover": "acc-scarf-red"
+    }
+  ],
+  "dailyRolls": 60,
+  "initialRolls": 20,
+  "lockCost": {
+    "common": 0,
+    "rare": 1,
+    "epic": 2,
+    "legendary": 3
+  },
+  "rollHistory": 20,
+  "rollTtlSeconds": 86400
+}

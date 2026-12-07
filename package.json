@@ -1,0 +1,32 @@
+{
+  "name": "avatar-gacha",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@10.11.0",
+  "scripts": {
+    "build": "pnpm build:pkg && nuxt build",
+    "build:pkg": "pnpm --filter @akairos/avatar-gacha build",
+    "dev": "nuxt dev --port 4599",
+    "dev:topup": "node scripts/dev-topup.ts",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "test": "pnpm build:pkg && vitest run"
+  },
+  "dependencies": {
+    "@akairos/avatar-gacha": "workspace:*",
+    "@akairos/design": "^1.0.0",
+    "@akairos/nuxt-pulse": "^1.0.0",
+    "@nuxtjs/color-mode": "4.0.1",
+    "@nuxtjs/i18n": "10.6.0",
+    "better-sqlite3": "^13.0.3",
+    "h3": "1.15.11",
+    "nuxt": "^4.5.1",
+    "vue": "^3.5.40"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.15.0",
+    "vitest": "4.0.17"
+  }
+}

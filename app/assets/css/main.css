@@ -1,0 +1,503 @@
+/* 设计令牌与基础层来自 npm 包 @akairos/design；这里只放本站适配层（品牌紫、墨色、荧光笔、直角线框与错位投影）。 */
+@import '@akairos/design/family.css';
+
+:root {
+  --mineral: var(--family-bg);
+  --porcelain: var(--family-surface);
+  --ink: var(--family-text);
+  --pewter: var(--family-text-muted);
+  --hairline: var(--family-border);
+  --ink-soft: var(--family-text-secondary);
+  --ease-out: var(--family-ease-out);
+  --font-display: var(--family-font-display);
+  --font-body: var(--family-font-body);
+  --font-utility: var(--family-font-mono);
+  --portal-width: 960px;
+  --portal-gutter: clamp(18px, 4.5vw, 56px);
+  --surface-line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --edge-shadow-strong: 4px 4px 0 var(--ink);
+  --edge-shadow-lg: 7px 7px 0 var(--ink);
+  color-scheme: light;
+}
+
+html.dark {
+  --edge-shadow-strong: 4px 4px 0 rgb(0 0 0 / 0.85);
+  --edge-shadow-lg: 7px 7px 0 rgb(0 0 0 / 0.85);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { min-width: 320px; background: var(--mineral); scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, a, input { color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; }
+button { padding: 0; border: 0; background: transparent; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.45; }
+a { text-decoration: none; }
+::selection { background: var(--family-accent); color: var(--porcelain); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ───────── 按钮、快捷键与反馈 ───────── */
+.portal-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--porcelain);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: var(--edge-shadow-strong);
+  transition: translate var(--family-duration-fast) var(--ease-out), box-shadow var(--family-duration-fast) var(--ease-out);
+}
+.portal-button:active { box-shadow: 0 0 0 var(--ink); translate: 4px 4px; }
+.portal-button span { font-family: var(--font-utility); }
+.portal-button--accent { border-color: var(--brand); background: var(--brand); color: var(--on-brand); }
+
+.kbd-hint {
+  display: none;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  font-family: var(--font-utility);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+@media (hover: hover) and (pointer: fine) { .kbd-hint { display: inline-block; } }
+
+.portal-message {
+  margin: 4px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--surface-line);
+  border-radius: 0;
+  background: var(--porcelain);
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.portal-message.is-error { border-color: color-mix(in srgb, var(--danger) 45%, var(--hairline)); background: color-mix(in srgb, var(--danger) 8%, var(--porcelain)); color: var(--ink); }
+.portal-message.is-success { border-color: color-mix(in srgb, var(--brand) 35%, var(--hairline)); background: color-mix(in srgb, var(--brand-wash) 60%, var(--porcelain)); color: var(--ink); }
+
+/* ───────── 页面骨架与统一顶栏 ───────── */
+.gacha-page, .gallery-page {
+  width: min(var(--portal-width), 100%);
+  margin: 0 auto;
+  padding: 0 var(--portal-gutter) 72px;
+}
+.gacha-page { padding-top: clamp(12px, 2.5vw, 24px); }
+
+.gacha-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ink);
+}
+.gacha-topbar__brand { display: inline-flex; align-items: center; gap: 10px; }
+.gacha-topbar__brand .site-logo { --logo-size: 42px; }
+.gacha-topbar__wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+.gacha-topbar__wordmark::after { width: 7px; height: 7px; background: var(--brand); content: ""; }
+.gacha-topbar__side { display: flex; align-items: center; gap: 8px; }
+.gacha-topbar__link { color: var(--pewter); font-family: var(--font-utility); font-size: 13px; font-weight: 600; padding: 6px 8px; }
+.gacha-topbar__link:hover { color: var(--brand); }
+
+/* 图鉴入口：描边直角按钮（让位给主抽奖按钮作唯一实心主动作） */
+.gacha-topbar__gallery {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--ink);
+  background: var(--porcelain);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+  transition: border-color var(--family-duration-fast) var(--ease-out), color var(--family-duration-fast) var(--ease-out), translate var(--family-duration-fast) var(--ease-out), box-shadow var(--family-duration-fast) var(--ease-out);
+}
+.gacha-topbar__gallery:hover { border-color: var(--brand); color: var(--brand); }
+.gacha-topbar__gallery:active { box-shadow: 0 0 0 var(--ink); translate: 2px 2px; }
+.gacha-topbar__badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 22px;
+  padding: 0 5px;
+  border: 1px solid var(--ink);
+  background: var(--marker);
+  color: var(--ink);
+  font-family: var(--font-utility);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  letter-spacing: 0;
+}
+
+.lang-toggle, .theme-toggle {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--surface-line);
+  background: var(--porcelain);
+  color: var(--pewter);
+  font-family: var(--font-utility);
+  font-size: 12px;
+  font-weight: 700;
+  transition: color var(--family-duration-fast) var(--ease-out), border-color var(--family-duration-fast) var(--ease-out);
+}
+.lang-toggle:hover, .theme-toggle:hover { border-color: var(--ink); color: var(--ink); }
+.theme-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: square; }
+html.dark .theme-toggle__sun, html:not(.dark) .theme-toggle__moon { display: none; }
+
+/* ───────── 紧凑首屏：标题 + 事实条 + 两行交错画卷 ───────── */
+.gacha-hero {
+  display: grid;
+  gap: 12px;
+  padding: clamp(14px, 2.2vw, 22px) 0 14px;
+}
+.gacha-hero__header { text-align: center; }
+.gacha-hero__eyebrow {
+  margin: 0 0 4px;
+  color: var(--brand);
+  font-family: var(--font-utility);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+.gacha-hero__title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.8vw, 36px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+.gacha-hero__facts {
+  margin: 6px 0 0;
+  color: var(--pewter);
+  font-family: var(--font-utility);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+.gacha-strips {
+  display: grid;
+  gap: 8px;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  padding: 2px 0;
+}
+
+.gacha-play { scroll-margin-top: 16px; padding-top: 10px; }
+
+.gacha-footer {
+  display: grid;
+  gap: 6px;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ink);
+  color: var(--pewter);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ───────── 分享页 ───────── */
+.share-page { width: min(var(--portal-width), 100%); margin: 0 auto; padding: clamp(12px, 2.5vw, 24px) var(--portal-gutter) 72px; text-align: center; }
+.share-hero { display: grid; justify-items: center; padding-top: clamp(24px, 5vw, 44px); }
+.share-hero__eyebrow {
+  margin: 0 0 8px;
+  color: var(--pewter);
+  font-family: var(--font-utility);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+.share-hero h1 { margin: 0; font-family: var(--font-display); font-size: clamp(30px, 5.5vw, 44px); font-weight: 900; line-height: 1.2; }
+.share-hero h1 .share-hero__rarity-name { padding: 0 0.08em; }
+.share-hero h1 .share-hero__rarity-name.is-marked { background: linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 94%, transparent 94%); }
+.share-hero__odds { margin: 8px 0 0; color: var(--pewter); font-family: var(--font-utility); font-size: 13px; letter-spacing: 0.04em; }
+
+.share-card {
+  position: relative;
+  width: min(330px, 78vw);
+  margin: clamp(20px, 3.5vw, 30px) auto 0;
+  padding: 14px;
+  border: 1px solid var(--ink);
+  background: var(--porcelain);
+  box-shadow: var(--edge-shadow-lg);
+}
+.share-card::before, .share-card::after { position: absolute; width: 26px; height: 12px; background: color-mix(in srgb, var(--marker) 88%, transparent); content: ""; }
+html.dark .share-card::before, html.dark .share-card::after { background: color-mix(in srgb, var(--marker) 45%, transparent); }
+.share-card::before { top: -8px; left: 22px; transform: rotate(-4deg); }
+.share-card::after { right: 22px; bottom: -8px; transform: rotate(-4deg); }
+
+.share-card__art { display: block; border: 1px solid var(--surface-line); transition: border-radius var(--family-duration-fast) var(--ease-out); }
+.share-card__art.is-circle { border-radius: 50%; overflow: hidden; }
+.share-card__art svg, .gallery-set__preview svg, .gallery-card__art svg, .gallery-modal__art svg { display: block; width: 100%; height: auto; }
+.share-card__expiry { color: var(--pewter); font-size: 11px; }
+.share-card__meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; padding: 10px 2px 0; color: var(--pewter); font-family: var(--font-utility); font-size: 12px; }
+
+/* 九大部件配方清单 */
+.share-traits { max-width: 560px; margin: 28px auto 0; text-align: left; }
+.share-traits__title {
+  margin: 0 0 10px;
+  color: var(--pewter);
+  font-family: var(--font-utility);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.share-traits__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.share-trait {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--surface-line);
+  background: var(--porcelain);
+}
+.share-trait.is-rare { border-color: color-mix(in srgb, var(--brand) 45%, var(--surface-line)); }
+.share-trait.is-epic { border-color: var(--ink); }
+.share-trait.is-legendary { border-color: var(--ink); background: color-mix(in srgb, var(--marker) 22%, var(--porcelain)); }
+.share-trait__slot { color: var(--pewter); font-size: 11px; }
+.share-trait__name { font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.share-cta { display: grid; justify-items: center; gap: 12px; margin-top: clamp(24px, 4vw, 36px); }
+.share-cta__pitch { max-width: 400px; margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.8; }
+.share-cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.share-cta__invite { margin: 4px 0 0; color: var(--pewter); font-size: 13px; }
+.share-page .avatar-strip { margin-top: clamp(28px, 4.5vw, 44px); }
+
+/* ───────── 图鉴页 ───────── */
+.gallery-page { padding-top: clamp(12px, 2.5vw, 24px); }
+.gallery-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: clamp(16px, 2.5vw, 24px) 0 0; }
+.gallery-hero h1 { margin: 0; font-family: var(--font-display); font-size: clamp(24px, 4vw, 34px); font-weight: 900; line-height: 1.2; }
+.gallery-hero__odds {
+  margin: 0;
+  padding: 5px 10px;
+  border: 1px solid var(--ink);
+  background: var(--porcelain);
+  box-shadow: var(--edge-shadow-strong);
+  font-family: var(--font-utility);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.gallery-layout { display: grid; grid-template-columns: 168px minmax(0, 1fr); align-items: start; gap: clamp(16px, 3vw, 32px); margin-top: clamp(20px, 4vw, 32px); }
+.gallery-tabs { position: sticky; top: 16px; display: grid; gap: 2px; padding: 6px; border: 1px solid var(--ink); background: var(--porcelain); box-shadow: var(--edge-shadow-strong); }
+.gallery-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 14px;
+  text-align: left;
+  transition: background-color var(--family-duration-fast) var(--ease-out), color var(--family-duration-fast) var(--ease-out);
+}
+.gallery-tab:hover, .gallery-tab.is-active { background: var(--brand-wash); color: var(--ink); }
+.gallery-tab.is-active { border-left-color: var(--brand); font-weight: 700; }
+.gallery-tab__count { color: var(--pewter); font-family: var(--font-utility); font-size: 11px; }
+.gallery-tab.is-active .gallery-tab__count { color: var(--brand); font-weight: 700; }
+
+.gallery-panel { min-width: 0; min-height: 380px; }
+.gallery-panel:focus-visible { outline: 2px solid var(--brand); outline-offset: 6px; }
+.gallery-panel__header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+.gallery-panel__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.gallery-panel__header h2 { margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: 900; line-height: 1.2; }
+.gallery-panel__header p { margin: 0; color: var(--pewter); font-family: var(--font-utility); font-size: 12px; }
+.gallery-panel__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+.gallery-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.gallery-filter {
+  min-height: 28px;
+  padding: 2px 10px;
+  border: 1px solid var(--surface-line);
+  background: var(--porcelain);
+  color: var(--pewter);
+  font-size: 12px;
+  font-weight: 600;
+}
+.gallery-filter:hover { border-color: var(--ink); color: var(--ink); }
+.gallery-filter.is-active { border-color: var(--ink); background: var(--ink); color: var(--porcelain); }
+
+.gallery-want { display: inline-flex; align-items: center; gap: 8px; }
+.gallery-want__btn {
+  min-height: 30px;
+  padding: 3px 10px;
+  border: 1px solid var(--ink);
+  background: var(--porcelain);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color var(--family-duration-fast) var(--ease-out), color var(--family-duration-fast) var(--ease-out), box-shadow var(--family-duration-fast) var(--ease-out);
+}
+.gallery-want__btn:hover:not(:disabled) { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 2px 2px 0 var(--ink); }
+.gallery-want__btn.is-done { border-color: var(--brand); background: var(--brand-wash); color: var(--brand); cursor: default; opacity: 1; }
+.gallery-want__count { color: var(--pewter); font-family: var(--font-utility); font-size: 11px; white-space: nowrap; }
+
+.gallery-slot { margin-top: clamp(20px, 3.5vw, 32px); }
+.gallery-slot:first-of-type { margin-top: 18px; }
+.gallery-set { margin-top: clamp(24px, 4vw, 36px); padding-top: clamp(20px, 3vw, 28px); border-top: 1px solid var(--surface-line); }
+.gallery-set:first-of-type { margin-top: 20px; padding-top: 0; border-top: 0; }
+.gallery-set__head { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 22px); }
+.gallery-set__preview { display: block; width: clamp(72px, 12vw, 104px); flex: none; border: 1px solid var(--ink); background: var(--porcelain); box-shadow: var(--edge-shadow-strong); overflow: hidden; }
+.gallery-set__preview.is-circle { border-radius: 50%; }
+.gallery-set__intro h3 { margin: 0; font-family: var(--font-display); font-size: clamp(18px, 2.4vw, 22px); font-weight: 900; line-height: 1.3; }
+.gallery-set__intro p { margin: 6px 0 0; color: var(--pewter); font-family: var(--font-utility); font-size: 12px; letter-spacing: 0.06em; }
+.gallery-set__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.gallery-set__roll, .gallery-set__shuffle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  background: var(--porcelain);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color var(--family-duration-fast) var(--ease-out), color var(--family-duration-fast) var(--ease-out);
+}
+.gallery-set__shuffle { border-color: var(--surface-line); color: var(--ink-soft); }
+.gallery-set__roll:hover { background: var(--ink); color: var(--porcelain); }
+.gallery-set__shuffle:hover { border-color: var(--ink); color: var(--ink); }
+
+.gallery-slot__title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.gallery-slot__title h3 { margin: 0; color: var(--pewter); font-family: var(--font-utility); font-size: 12px; font-weight: 700; letter-spacing: 0.18em; }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.gallery-card {
+  display: grid;
+  width: 100%;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--surface-line);
+  background: var(--porcelain);
+  text-align: left;
+  transition: border-color var(--family-duration-fast) var(--ease-out), transform var(--family-duration-fast) var(--ease-out);
+}
+.gallery-card:hover { border-color: var(--ink); transform: translateY(-2px); }
+.gallery-card__art { display: block; }
+.gallery-card__name { font-size: 12px; font-weight: 700; line-height: 1.35; }
+.gallery-card__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.gallery-card__rarity { font-family: var(--font-utility); font-size: 10px; font-weight: 600; letter-spacing: 0.06em; }
+.gallery-card__rarity.is-common { color: var(--pewter); }
+.gallery-card__rarity.is-rare { color: var(--brand); }
+.gallery-card__rarity.is-epic { color: var(--ink); text-decoration: underline var(--brand) 2px; text-underline-offset: 3px; }
+.gallery-card__rarity.is-legendary {
+  padding: 0 0.2em;
+  background: linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 94%, transparent 94%);
+  color: var(--ink);
+  font-weight: 700;
+}
+html.dark .gallery-card__rarity.is-legendary { color: var(--marker); background: none; text-decoration: underline var(--marker) 2px; text-underline-offset: 3px; }
+.gallery-cta { display: grid; justify-items: center; margin-top: clamp(36px, 6vw, 56px); }
+
+/* 部件详情灯箱 */
+.gallery-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(13 15 20 / 0.56);
+}
+.gallery-modal {
+  display: grid;
+  gap: 16px;
+  width: min(440px, 100%);
+  padding: 20px;
+  border: 1px solid var(--ink);
+  background: var(--porcelain);
+  box-shadow: var(--edge-shadow-lg);
+}
+.gallery-modal__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.gallery-modal__slot { margin: 0 0 4px; color: var(--pewter); font-family: var(--font-utility); font-size: 12px; }
+.gallery-modal__head h3 { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 900; line-height: 1.2; }
+.gallery-modal__close { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--surface-line); font-size: 20px; line-height: 1; }
+.gallery-modal__close:hover { border-color: var(--ink); }
+.gallery-modal__previews { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gallery-modal__previews figure { display: grid; gap: 6px; margin: 0; text-align: center; }
+.gallery-modal__previews figcaption { color: var(--pewter); font-family: var(--font-utility); font-size: 11px; }
+.gallery-modal__art { border: 1px solid var(--surface-line); background: var(--mineral); overflow: hidden; }
+.gallery-modal__art.is-circle { border-radius: 50%; }
+.gallery-modal__sets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--pewter); }
+.gallery-modal__set-link { padding: 2px 8px; border: 1px solid var(--ink); background: var(--mineral); color: var(--ink); font-weight: 600; }
+.gallery-modal__set-link:hover { border-color: var(--brand); color: var(--brand); }
+.gallery-modal__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.gallery-modal__actions .portal-button { flex: 1 1 0; min-height: 42px; padding: 0 14px; font-size: 14px; }
+
+@media (max-width: 720px) {
+  .gallery-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .gallery-tabs { position: static; display: flex; overflow-x: auto; padding: 4px; box-shadow: 2px 2px 0 var(--ink); scrollbar-width: none; }
+  .gallery-tabs::-webkit-scrollbar { display: none; }
+  .gallery-tab { flex: none; border-left: 0; border-bottom: 3px solid transparent; white-space: nowrap; }
+  .gallery-tab.is-active { border-left-color: transparent; border-bottom-color: var(--brand); }
+  .gallery-panel { min-height: 0; }
+}
+
+@media (max-width: 640px) {
+  .gacha-topbar__wordmark { font-size: 17px; }
+  .gacha-topbar__brand .site-logo { --logo-size: 34px; }
+  .gacha-topbar__gallery { padding: 0 10px; font-size: 12px; }
+  .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+  .share-traits__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-button, .gacha-topbar__gallery, .gallery-card { transition: none; }
+  .gacha-hero__cta-arrow-icon { animation: none; }
+}
