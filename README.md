@@ -3,7 +3,7 @@
   <h1>avatar-gacha</h1>
   <p>
     <strong>Zero-dependency hand-drawn SVG avatar generator &amp; fun avatar gacha playground.</strong><br />
-    <strong>139 hand-drawn parts × 9 slots × 7 theme sets × soft/hard pity.</strong> Replace generic default user avatars in one line, or ship an interactive avatar gacha.
+    <strong>168 hand-drawn parts × 9 slots × 7 theme sets × soft/hard pity.</strong> Replace generic default user avatars in one line, or ship an interactive avatar gacha.
   </p>
   <p>
     <strong>English</strong> | <a href="README.zh-CN.md">简体中文</a>
@@ -12,7 +12,7 @@
     <a href="packages/avatar/README.md"><img src="https://img.shields.io/badge/npm-%40akairos%2Favatar--gacha-750EE4?logo=npm&logoColor=white" alt="@akairos/avatar-gacha" /></a>
     <a href="https://github.com/k7airos/avatar-gacha/actions/workflows/ci.yml"><img src="https://github.com/k7airos/avatar-gacha/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
     <a href="packages/avatar/package.json"><img src="https://img.shields.io/badge/Dependencies-0-16A34A" alt="Zero Dependencies" /></a>
-    <a href="packages/avatar/src/catalog.ts"><img src="https://img.shields.io/badge/Parts-139%20%C3%97%209%20Slots-111827" alt="139 Parts across 9 Slots" /></a>
+    <a href="packages/avatar/src/catalog.ts"><img src="https://img.shields.io/badge/Parts-168%20%C3%97%209%20Slots-111827" alt="168 Parts across 9 Slots" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License" /></a>
   </p>
 </div>
@@ -21,10 +21,10 @@
 
 <p align="center">
   <img src="docs/assets/showcase-hero.svg" alt="avatar-gacha hand-drawn SVG avatars across sets, rarities, shapes, and brand tints" width="100%" /><br />
-  <sub><strong>139 Hand-Drawn Parts · 7 Theme Sets · Pure SVG</strong> — Deterministic default avatars or collectible gacha characters with built-in occlusion rules</sub>
+  <sub><strong>168 Hand-Drawn Parts · 7 Theme Sets · Pure SVG</strong> — Deterministic default avatars or collectible gacha characters with built-in occlusion rules</sub>
 </p>
 
-> **Core Package:** Everything powers **[`@akairos/avatar-gacha`](packages/avatar/README.md)** (`packages/avatar`) — a zero-dependency TypeScript/SVG package (`~36 kB` packed) with both a drop-in renderer (`.`) and a server-only roll engine (`./catalog`).
+> **Core Package:** Everything powers **[`@akairos/avatar-gacha`](packages/avatar/README.md)** (`packages/avatar`) — a zero-dependency TypeScript/SVG package (`~45 kB` packed) with both a drop-in renderer (`.`) and a server-only roll engine (`./catalog`).
 
 <table>
   <tr>
@@ -126,8 +126,8 @@ Most apps fall back to geometric identicons, two-letter monogram circles, or ext
 
 | Dimension | `@akairos/avatar-gacha` | Identicons / Monograms | Hosted Avatar APIs |
 | --- | --- | --- | --- |
-| **Runtime & Deps** | Zero dependencies, pure TypeScript string SVG (`~36 kB` packed) | Lightweight, repetitive geometry | External HTTP request per avatar load |
-| **Visual Character** | **139** illustrated parts with occlusion guards (zero clipping glitches) | Abstract grids or plain text initials | Fixed presets, harder to customize |
+| **Runtime & Deps** | Zero dependencies, pure TypeScript string SVG (`~45 kB` packed) | Lightweight, repetitive geometry | External HTTP request per avatar load |
+| **Visual Character** | **168** illustrated parts with occlusion guards (zero clipping glitches) | Abstract grids or plain text initials | Fixed presets, harder to customize |
 | **Privacy & Offline** | 100% local & deterministic (`FNV-1a` + `Mulberry32`) | Local | Leaks user identifiers or hits rate limits |
 | **Brand & Shape Fit** | Native square & circle framing + 4-shade dynamic `tint` derivation | Basic palette | Limited or paid styling |
 | **Engagement Loop** | Built-in rarity tiers, soft/hard pity, slot locking & theme sets | None | Static only |
@@ -135,19 +135,19 @@ Most apps fall back to geometric identicons, two-letter monogram circles, or ext
 
 ## Catalog & Theme Sets
 
-The library ships **139 hand-drawn parts** across **9 slots** and **4 rarity tiers** (`common`: 73, `rare`: 36, `epic`: 17, `legendary`: 13):
+The library ships **168 hand-drawn parts** across **9 slots** and **4 rarity tiers** (`common`: 75, `rare`: 47, `epic`: 27, `legendary`: 19):
 
 | Slot | Prefix | Count | Role in Composition |
 | --- | --- | :---: | --- |
-| `bg` | `bg-` | 15 | Backdrop patterns (grid, terminal, polka, starfield, sunrise, etc.) |
-| `palette` | `pal-` | 19 | Coordinated skin, ink, hair, shirt, cheek & accent colors |
-| `face` | `face-` | 11 | Head silhouette (human & feline bases) |
-| `eyes` | `eyes-` | 19 | Expressions & breed-specific eyes |
-| `brows` | `brows-` | 7 | Brow posture & mood |
-| `mouth` | `mouth-` | 12 | Expressions, smiles, meows & accessories |
-| `hair` | `hair-` | 20 | Layered back + front hairstyles & cat fur tufts |
-| `accessory` | `acc-` | 21 | Glasses, VR visor, headphones, red scarf, cyber globes, bell |
-| `effect` | `fx-` | 15 | Halos, crown, code lines, music notes, rainbow, sparkles |
+| `bg` | `bg-` | 17 | Backdrop patterns (grid, terminal, riso halftone, synth horizon, starfield, sunrise, etc.) |
+| `palette` | `pal-` | 22 | Coordinated skin, ink, hair, shirt, cheek & accent colors |
+| `face` | `face-` | 13 | Head silhouette (human, elfin, retro bot & feline bases) |
+| `eyes` | `eyes-` | 22 | Expressions, hypno spirals, cyber reticles, starlight & breed-specific eyes |
+| `brows` | `brows-` | 10 | Brow posture, bandaid, bolt & flame moods |
+| `mouth` | `mouth-` | 14 | Expressions, smiles, fangs, bubblegum & meows |
+| `hair` | `hair-` | 24 | Layered back + front hairstyles (space buns, hime, braids, lightning & cat tufts) |
+| `accessory` | `acc-` | 25 | Glasses, cyber visor, head duckling, rangefinder camera, red scarf, cyber globes, bell |
+| `effect` | `fx-` | 21 | Vinyl aura, paper plane, confetti, speedlines, raincloud, retro popup, halos & crown |
 
 ### Built-in Theme Sets (`sets` / `setIds`)
 
@@ -171,7 +171,7 @@ The root workspace hosts a zero-signup **avatar gacha showcase web app** built w
 | **9-Slot Lock & Sets** | Click any trait row to lock/unlock (`common`/`rare` lock free, `epic`/`legendary` `+1` roll cost), plus one-click unlock all and theme set chips |
 | **Dual Export & Tint** | Live Square/Circle switcher, custom `#RRGGBB` lucky tint picker, one-click `1024px` PNG & crisp raw SVG export |
 | **History & Share Card** | Session filmstrip keeps the last 10 pulls for comparison; every roll generates a 1-day read-only share card (`/r/<id>/`) with full 9-slot recipe |
-| **Part Gallery & Growth** | Filterable 139-part catalog with lightbox try-on preview & set shuffler; optional invite claim bonus and GitHub OAuth account persistence |
+| **Part Gallery & Growth** | Filterable 168-part catalog with lightbox try-on preview & set shuffler; optional invite claim bonus and GitHub OAuth account persistence |
 
 ### Repository Structure
 
@@ -184,7 +184,7 @@ avatar-gacha/
 ├── server/                   # Guest cookie auth, CSRF, rate limit, SQLite ledger, invite & OAuth APIs
 ├── docs/assets/              # Deterministic SVG visuals generated from @akairos/avatar-gacha
 ├── scripts/                  # Asset generation, part preview, set odds balance & snapshot scripts
-└── tests/                    # 361 Vitest specs (part rendering, occlusion rules, pity & odds balance)
+└── tests/                    # 419 Vitest specs (part rendering, occlusion rules, pity & odds balance)
 ```
 
 ## Local Development
@@ -200,7 +200,7 @@ pnpm dev          # Start Nuxt 4 dev server at http://localhost:4599
 ### Common Commands
 
 ```bash
-pnpm test                           # Build @akairos/avatar-gacha and run all 361 Vitest tests
+pnpm test                           # Build @akairos/avatar-gacha and run all 419 Vitest tests
 pnpm build                          # Build npm package and Nuxt 4 production output
 pnpm build:pkg                      # Build packages/avatar only
 pnpm dev:topup [count]              # Dev helper: top up guest roll balance & reset daily cap

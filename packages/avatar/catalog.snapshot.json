@@ -108,6 +108,16 @@
       "rarity": "rare"
     },
     {
+      "id": "bg-riso-halftone",
+      "slot": "bg",
+      "rarity": "rare"
+    },
+    {
+      "id": "bg-synth-horizon",
+      "slot": "bg",
+      "rarity": "epic"
+    },
+    {
       "id": "pal-note",
       "slot": "palette",
       "rarity": "common"
@@ -174,6 +184,21 @@
     },
     {
       "id": "pal-gold",
+      "slot": "palette",
+      "rarity": "legendary"
+    },
+    {
+      "id": "pal-caramel",
+      "slot": "palette",
+      "rarity": "rare"
+    },
+    {
+      "id": "pal-cyber-night",
+      "slot": "palette",
+      "rarity": "epic"
+    },
+    {
+      "id": "pal-royal-gold",
       "slot": "palette",
       "rarity": "legendary"
     },
@@ -353,6 +378,16 @@
       "rarity": "common"
     },
     {
+      "id": "face-elf",
+      "slot": "face",
+      "rarity": "rare"
+    },
+    {
+      "id": "face-bot",
+      "slot": "face",
+      "rarity": "epic"
+    },
+    {
       "id": "face-cat",
       "slot": "face",
       "rarity": "legendary",
@@ -470,6 +505,21 @@
       "slot": "eyes",
       "rarity": "legendary",
       "weight": 1
+    },
+    {
+      "id": "eyes-spiral",
+      "slot": "eyes",
+      "rarity": "rare"
+    },
+    {
+      "id": "eyes-hud",
+      "slot": "eyes",
+      "rarity": "epic"
+    },
+    {
+      "id": "eyes-glint",
+      "slot": "eyes",
+      "rarity": "legendary"
     },
     {
       "id": "eyes-cat-tabby",
@@ -613,6 +663,21 @@
       "rarity": "rare"
     },
     {
+      "id": "brows-bandaid",
+      "slot": "brows",
+      "rarity": "rare"
+    },
+    {
+      "id": "brows-bolt",
+      "slot": "brows",
+      "rarity": "epic"
+    },
+    {
+      "id": "brows-flame",
+      "slot": "brows",
+      "rarity": "legendary"
+    },
+    {
       "id": "mouth-smile",
       "slot": "mouth",
       "rarity": "common"
@@ -670,6 +735,16 @@
     },
     {
       "id": "mouth-goldtooth",
+      "slot": "mouth",
+      "rarity": "epic"
+    },
+    {
+      "id": "mouth-fangs",
+      "slot": "mouth",
+      "rarity": "rare"
+    },
+    {
+      "id": "mouth-bubblegum",
       "slot": "mouth",
       "rarity": "epic"
     },
@@ -749,6 +824,26 @@
       "id": "hair-cloud",
       "slot": "hair",
       "rarity": "rare"
+    },
+    {
+      "id": "hair-space-buns",
+      "slot": "hair",
+      "rarity": "rare"
+    },
+    {
+      "id": "hair-hime",
+      "slot": "hair",
+      "rarity": "rare"
+    },
+    {
+      "id": "hair-braids",
+      "slot": "hair",
+      "rarity": "epic"
+    },
+    {
+      "id": "hair-lightning",
+      "slot": "hair",
+      "rarity": "legendary"
     },
     {
       "id": "hair-cat-tabby",
@@ -889,7 +984,9 @@
           "hair-bob",
           "hair-swoop",
           "hair-long",
-          "hair-ponytail"
+          "hair-ponytail",
+          "hair-hime",
+          "hair-braids"
         ]
       }
     },
@@ -911,7 +1008,9 @@
           "hair-bob",
           "hair-swoop",
           "hair-long",
-          "hair-ponytail"
+          "hair-ponytail",
+          "hair-hime",
+          "hair-braids"
         ]
       }
     },
@@ -930,7 +1029,8 @@
           "hair-afro",
           "hair-long",
           "hair-curls",
-          "hair-ponytail"
+          "hair-ponytail",
+          "hair-hime"
         ]
       }
     },
@@ -945,7 +1045,9 @@
           "hair-bob",
           "hair-swoop",
           "hair-long",
-          "hair-ponytail"
+          "hair-ponytail",
+          "hair-hime",
+          "hair-braids"
         ]
       }
     },
@@ -999,7 +1101,9 @@
           "hair-bob",
           "hair-swoop",
           "hair-long",
-          "hair-ponytail"
+          "hair-ponytail",
+          "hair-hime",
+          "hair-braids"
         ]
       }
     },
@@ -1025,7 +1129,11 @@
           "acc-beret",
           "acc-pin",
           "acc-pin-gold",
-          "acc-bowtie"
+          "acc-bowtie",
+          "acc-bandaid",
+          "acc-duckling",
+          "acc-visor",
+          "acc-camera"
         ]
       }
     },
@@ -1051,7 +1159,11 @@
           "acc-vr",
           "acc-pin-gold",
           "acc-beret",
-          "acc-scarf-red"
+          "acc-scarf-red",
+          "acc-bandaid",
+          "acc-duckling",
+          "acc-visor",
+          "acc-camera"
         ]
       }
     },
@@ -1070,9 +1182,44 @@
           "hair-afro",
           "hair-long",
           "hair-curls",
-          "hair-ponytail"
+          "hair-ponytail",
+          "hair-hime"
         ]
       }
+    },
+    {
+      "id": "acc-bandaid",
+      "slot": "accessory",
+      "rarity": "common"
+    },
+    {
+      "id": "acc-duckling",
+      "slot": "accessory",
+      "rarity": "rare",
+      "allow": {
+        "hair": [
+          "hair-crop",
+          "hair-bob",
+          "hair-swoop",
+          "hair-long",
+          "hair-curls",
+          "hair-ponytail",
+          "hair-twintails",
+          "hair-bob-brown",
+          "hair-hime",
+          "hair-braids"
+        ]
+      }
+    },
+    {
+      "id": "acc-visor",
+      "slot": "accessory",
+      "rarity": "epic"
+    },
+    {
+      "id": "acc-camera",
+      "slot": "accessory",
+      "rarity": "legendary"
     },
     {
       "id": "fx-none",
@@ -1149,7 +1296,10 @@
           "acc-bucket",
           "acc-monocle",
           "acc-shades-gold",
-          "acc-vr"
+          "acc-vr",
+          "acc-bandaid",
+          "acc-duckling",
+          "acc-visor"
         ]
       }
     },
@@ -1166,7 +1316,9 @@
           "hair-long",
           "hair-curls",
           "hair-ponytail",
-          "hair-twintails"
+          "hair-twintails",
+          "hair-hime",
+          "hair-braids"
         ],
         "accessory": [
           "acc-none",
@@ -1179,7 +1331,10 @@
           "acc-pencil",
           "acc-monocle",
           "acc-lanyard",
-          "acc-pin-gold"
+          "acc-pin-gold",
+          "acc-bandaid",
+          "acc-visor",
+          "acc-camera"
         ]
       }
     },
@@ -1196,7 +1351,9 @@
           "hair-long",
           "hair-curls",
           "hair-ponytail",
-          "hair-twintails"
+          "hair-twintails",
+          "hair-hime",
+          "hair-braids"
         ],
         "accessory": [
           "acc-none",
@@ -1209,7 +1366,10 @@
           "acc-pencil",
           "acc-monocle",
           "acc-lanyard",
-          "acc-pin-gold"
+          "acc-pin-gold",
+          "acc-bandaid",
+          "acc-visor",
+          "acc-camera"
         ]
       }
     },
@@ -1226,7 +1386,9 @@
           "hair-long",
           "hair-curls",
           "hair-ponytail",
-          "hair-twintails"
+          "hair-twintails",
+          "hair-hime",
+          "hair-braids"
         ],
         "accessory": [
           "acc-none",
@@ -1239,9 +1401,73 @@
           "acc-pencil",
           "acc-monocle",
           "acc-lanyard",
-          "acc-pin-gold"
+          "acc-pin-gold",
+          "acc-bandaid",
+          "acc-visor",
+          "acc-camera"
         ]
       }
+    },
+    {
+      "id": "fx-manga-speed",
+      "slot": "effect",
+      "rarity": "common",
+      "weight": 1
+    },
+    {
+      "id": "fx-raincloud",
+      "slot": "effect",
+      "rarity": "rare",
+      "allow": {
+        "hair": [
+          "hair-none",
+          "hair-crop",
+          "hair-bob",
+          "hair-swoop",
+          "hair-long",
+          "hair-curls",
+          "hair-ponytail",
+          "hair-twintails",
+          "hair-hime",
+          "hair-braids"
+        ],
+        "accessory": [
+          "acc-none",
+          "acc-glasses",
+          "acc-pin",
+          "acc-shades",
+          "acc-shades-gold",
+          "acc-round-glasses",
+          "acc-earring",
+          "acc-pencil",
+          "acc-monocle",
+          "acc-lanyard",
+          "acc-pin-gold",
+          "acc-bandaid",
+          "acc-visor",
+          "acc-camera"
+        ]
+      }
+    },
+    {
+      "id": "fx-retro-popup",
+      "slot": "effect",
+      "rarity": "rare"
+    },
+    {
+      "id": "fx-paper-plane",
+      "slot": "effect",
+      "rarity": "epic"
+    },
+    {
+      "id": "fx-confetti",
+      "slot": "effect",
+      "rarity": "epic"
+    },
+    {
+      "id": "fx-vinyl-aura",
+      "slot": "effect",
+      "rarity": "legendary"
     }
   ],
   "sets": [

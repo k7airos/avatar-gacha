@@ -174,6 +174,65 @@ const POLKA = polka();
 const STRIPES = stripes();
 const KEYS = keyRows();
 
+/** 波普半调：从四周向中心渐小的错位圆点阵。 */
+function risoDots() {
+  let d = '';
+  for (let row = 0; row < 10; row += 1) {
+    for (let col = 0; col < 10; col += 1) {
+      const x = col * 12 + (row % 2 ? 6 : 0) + 8;
+      const y = row * 12 + 8;
+      const dist = Math.hypot(x - 64, y - 60);
+      if (dist < 40) continue;
+      const r = Math.min(4.2, Math.max(1.2, Math.round((dist - 40) * 1.4) / 10));
+      d += `M${(x - r).toFixed(1)} ${y}a${r} ${r} 0 1 0 ${(r * 2).toFixed(1)} 0a${r} ${r} 0 1 0 -${(r * 2).toFixed(1)} 0`;
+    }
+  }
+  return d;
+}
+
+const RISO_DOTS = risoDots();
+
+/** 双麻花辫左侧编织节：4 段交错椭圆 + 尾端发束与品牌紫丝带结；右侧用镜像复用。 */
+function braidLinks(c: AvatarColors) {
+  return `<ellipse cx="29" cy="60" rx="6.2" ry="6.8" fill="${c.hair}" ${line(c, 2.6)}/>`
+    + `<ellipse cx="26.5" cy="70" rx="5.8" ry="6.4" fill="${c.hair}" ${line(c, 2.6)}/>`
+    + `<ellipse cx="28.5" cy="80" rx="5.4" ry="6" fill="${c.hair}" ${line(c, 2.6)}/>`
+    + `<ellipse cx="26.5" cy="89.5" rx="4.8" ry="5.5" fill="${c.hair}" ${line(c, 2.6)}/>`
+    + `<path d="M26.5 94C23 99 22 104 25 107C28 105 30 100 28.5 94Z" fill="${c.hair}" ${line(c, 2.5)}/>`
+    + `<path d="M23 92L26.5 95L22 97ZM30 92L26.5 95L31 97Z" fill="${AVATAR_BRAND}" ${line(c, 2)}/>`
+    + `<circle cx="26.5" cy="95" r="2.2" fill="${AVATAR_MARKER}" ${line(c, 1.6)}/>`;
+}
+
+/** 漫画集中线：以 (cx, cy) 为中心生成交替黑楔与可随幸运色变色的紫线，内端落在圆形安全区内。 */
+function speedLines(cx = 64, cy = 60, count = 18) {
+  let wedges = '';
+  let accents = '';
+  const spread = (2.2 * Math.PI) / 180;
+  const pt = (r: number, a: number) => `${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`;
+  for (let i = 0; i < count; i += 1) {
+    const angle = (i / count) * Math.PI * 2;
+    if (i % 2 === 0) {
+      const rIn = i % 4 === 0 ? 40 : 45;
+      wedges += `M${pt(rIn, angle)}L${pt(76, angle - spread)}L${pt(76, angle + spread)}Z`;
+    } else {
+      accents += `M${pt(43, angle)}L${pt(68, angle)}`;
+    }
+  }
+  return `<path d="${wedges}" fill="${AVATAR_INK}"/><path d="${accents}" fill="none" stroke="${BRAND_500}" stroke-width="2" stroke-linecap="round"/>`;
+}
+
+const SPEED_LINES = speedLines();
+
+/** 左侧彩纸爆发簇：右侧通过镜像复用，再补一枚独立金三角保持自然。 */
+function confettiBurst() {
+  return `<path d="M22 60Q16 54 21 48Q26 42 20 36" fill="none" stroke="${AVATAR_INK}" stroke-width="4.4" stroke-linecap="round"/>`
+    + `<path d="M22 60Q16 54 21 48Q26 42 20 36" fill="none" stroke="${AVATAR_MARKER}" stroke-width="2.2" stroke-linecap="round"/>`
+    + `<rect x="24" y="34" width="9" height="4.5" rx="1" transform="rotate(-28 28.5 36.2)" fill="${CORAL}" stroke="${AVATAR_INK}" stroke-width="1.8"/>`
+    + `<path fill-rule="evenodd" d="M24 70A5 5 0 1 0 24 80A5 5 0 1 0 24 70ZM24 73A2 2 0 1 1 24 77A2 2 0 1 1 24 73Z" fill="${MINT}" stroke="${AVATAR_INK}" stroke-width="1.8"/>`
+    + `<path d="M31 21L37 25L31 29L25 25Z" fill="#AD7AEE" fill-opacity=".45"/>`
+    + `<path d="${star(37, 19, 4.8)}" fill="${AVATAR_BRAND}" stroke="${AVATAR_INK}" stroke-width="1.6" stroke-linejoin="round"/>`;
+}
+
 // ── 猫猫零件 ──
 // 猫冠路径：头顶毛冠，上缘贴着猫头的轮廓，下缘是发际线（略高于眉毛）。
 const CAT_CROWN = 'M35 52C39 40 49 31 64 31C79 31 89 40 93 52Q64 44 35 52Z';
@@ -300,6 +359,12 @@ export const AVATAR_PALETTES: Record<string, AvatarColors & { label: { zh: strin
   'pal-cream-soft': { label: { zh: '奶油柔白', en: 'Cream soft' }, skin: '#F3ECE5', outline: AVATAR_INK, feat: AVATAR_INK, hair: '#5C4436', shirt: SKY, cheek: '#F4C3C8' },
   // 冬日围巾：冷白皮、深棕发、黑上衣、淡粉腮红。
   'pal-winter-scarf': { label: { zh: '冬日围巾', en: 'Winter scarf' }, skin: '#F7E4DA', outline: AVATAR_INK, feat: BROWN_DARK, hair: '#3A2119', shirt: '#1F1513', cheek: SOFT_PINK },
+  // 焦糖可可：通用池暖调焦糖肤色 + 深棕五官/发色 + 清新薄荷衣。
+  'pal-caramel': { label: { zh: '焦糖可可', en: 'Caramel' }, skin: CAT_RAGDOLL_DARK, outline: AVATAR_INK, feat: BROWN_DARK, hair: CAT_SIAMESE, shirt: MINT, cheek: CORAL },
+  // 赛博夜曲：深紫夜幕肤色 + 薄荷五官；发色/衣色/腮红接入动态 tint 家族。
+  'pal-cyber-night': { label: { zh: '赛博夜曲', en: 'Cyber night' }, skin: NIGHT, outline: AVATAR_INK, feat: MINT, hair: BRAND_500, shirt: AVATAR_BRAND, cheek: '#AD7AEE' },
+  // 曜金皇紫：皇家深紫肤色（接入暗档 tint）+ 鎏金五官 + 纸白发。
+  'pal-royal-gold': { label: { zh: '曜金皇紫', en: 'Royal gold' }, skin: '#4E11A1', outline: AVATAR_INK, feat: GOLD, hair: PAPER, shirt: AVATAR_BRAND, cheek: CORAL },
   // ── 猫品种配色 ──
   // skin 是猫的毛色（脸与脖子一起变色），hair 是品种花纹色（毛冠上的纹路），
   // feat 是鼻色，cheek 是内耳色 —— 一套配色就是一个品种。
@@ -333,6 +398,16 @@ export const AVATAR_PART_ART: Record<string, AvatarPartArt> = {
   'bg-sunrise': { label: { zh: '日出', en: 'Sunrise' }, front: () => `<rect width="128" height="128" fill="${AVATAR_BRAND}"/><path d="M64 108L-10 22V0H12ZM64 108L40 0H56ZM64 108L72 0H88ZM64 108L116 0H138V22Z" fill="${BRAND_500}"/><circle cx="64" cy="108" r="44" fill="${AVATAR_MARKER}" stroke="${AVATAR_INK}" stroke-width="3"/><path d="M8 116H120" stroke="${AVATAR_INK}" stroke-width="3"/>` },
   // 深海：深蓝底 + 4 条等距波纹线（线宽 2.5、波幅 3）。
   'bg-deep-sea': { label: { zh: '深海', en: 'Deep sea' }, front: () => `<rect width="128" height="128" fill="${NAVY}"/><path d="M-8 22q16-6 32 0t32 0t32 0t32 0t32 0M-8 48q16-6 32 0t32 0t32 0t32 0t32 0M-8 74q16-6 32 0t32 0t32 0t32 0t32 0M-8 100q16-6 32 0t32 0t32 0t32 0t32 0" fill="none" stroke="${SKY}" stroke-width="2.5"/>` },
+  // 波普半调：米黄底 + 品牌紫半调网点（随 tint 变化）+ 错位浅紫圆底与中央纸白聚光圈。
+  'bg-riso-halftone': {
+    label: { zh: '波普半调', en: 'Riso halftone' },
+    front: () => `<rect width="128" height="128" fill="${NOTE}"/><path d="${RISO_DOTS}" fill="${AVATAR_BRAND}" fill-opacity=".24"/><circle cx="67" cy="63" r="44" fill="#AD7AEE" fill-opacity=".4"/><circle cx="64" cy="60" r="44" fill="${PAPER}" stroke="${AVATAR_INK}" stroke-width="2"/>`,
+  },
+  // 霓虹地平线：复古合成器夜空扫描带 + 切片夕阳环（接入 tint 家族）+ 一点透视网格地板。
+  'bg-synth-horizon': {
+    label: { zh: '霓虹地平线', en: 'Synth horizon' },
+    front: () => `<rect width="128" height="128" fill="${NIGHT}"/><path d="M0 10H128V13H0ZM0 22H128V25H0ZM0 34H128V37H0ZM0 46H128V49H0ZM0 58H128V61H0Z" fill="#4E11A1" fill-opacity=".45"/><circle cx="64" cy="58" r="41" fill="none" stroke="${BRAND_500}" stroke-width="2" stroke-dasharray="6 4"/><circle cx="64" cy="58" r="35" fill="${AVATAR_BRAND}" stroke="${AVATAR_INK}" stroke-width="2.5"/><circle cx="64" cy="58" r="26" fill="${AVATAR_MARKER}" fill-opacity=".9"/><path d="M27 66H101V69H27ZM27 73H101V77H27ZM27 80H101V85H27Z" fill="${NIGHT}"/><rect x="0" y="86" width="128" height="42" fill="${AVATAR_INK}"/><path d="M0 86H128" stroke="${AVATAR_MARKER}" stroke-width="2.5"/><path d="M31.5 86L-21 128M44.5 86L13 128M54.3 86L38.5 128M64 86V128M73.7 86L89.5 128M83.5 86L115 128M96.5 86L149 128M0 93H128M0 103H128M0 116H128" fill="none" stroke="${AVATAR_BRAND}" stroke-width="1.6"/>`,
+  },
   // ── 脸型 ──
   'face-round': { label: { zh: '圆脸', en: 'Round' }, front: c => `<ellipse cx="64" cy="64" rx="27" ry="29" fill="${c.skin}" ${line(c)}/>` },
   'face-square': { label: { zh: '方脸', en: 'Square' }, front: c => `<rect x="37" y="35" width="54" height="58" rx="14" fill="${c.skin}" ${line(c)}/>` },
@@ -346,6 +421,16 @@ export const AVATAR_PART_ART: Record<string, AvatarPartArt> = {
   'face-jaw': { label: { zh: '方下巴', en: 'Jaw' }, front: c => `<path d="M43 35H85L92 78Q92 93 78 93H50Q36 93 36 78Z" fill="${c.skin}" ${line(c)}/>` },
   // 肉感圆鹅蛋脸：脸颊微鼓、横向略宽、额头饱满，下颌柔和收圆不尖。
   'face-plump': { label: { zh: '肉感鹅蛋脸', en: 'Plump' }, front: c => `<path d="M64 26C80 26 92 33 95 47C98 60 96 73 88 82C81 89 72 93 64 93C56 93 47 89 40 82C32 73 30 60 33 47C36 33 48 26 64 26Z" fill="${c.skin}" ${line(c)}/><ellipse cx="47" cy="71" rx="6.4" ry="4.2" fill="${c.cheek}" fill-opacity=".45"/><ellipse cx="81" cy="71" rx="6.4" ry="4.2" fill="${c.cheek}" fill-opacity=".45"/>` },
+  // 精灵脸：太阳穴高度尖耳（避开帽檐与发际线）+ 收尖心形下颌 + 淡腮红。
+  'face-elf': {
+    label: { zh: '精灵脸', en: 'Elfin' },
+    front: c => `<path d="M39 56L20 50C23 58 29 65 39 67ZM89 56L108 50C105 58 99 65 89 67Z" fill="${c.skin}" ${line(c)}/><path d="M24 53L36 60M104 53L92 60" ${pen(c.outline, 1.8)}/><path d="M64 32C81 32 91 41 91 57C91 74 79 88 64 94C49 88 37 74 37 57C37 41 47 32 64 32Z" fill="${c.skin}" ${line(c)}/><ellipse cx="47" cy="71" rx="5.2" ry="3.2" fill="${c.cheek}" fill-opacity=".45"/><ellipse cx="81" cy="71" rx="5.2" ry="3.2" fill="${c.cheek}" fill-opacity=".45"/>`,
+  },
+  // 机甲屏：复古 CRT 外壳 + 内嵌纯肤色屏幕（保证明暗配色下五官高对比度）+ 两侧耳栓与顶角铆钉。
+  'face-bot': {
+    label: { zh: '机甲屏', en: 'Retro bot' },
+    front: c => `<rect x="29" y="54" width="8" height="18" rx="3" fill="${c.cheek}" ${line(c, 2.5)}/><rect x="91" y="54" width="8" height="18" rx="3" fill="${c.cheek}" ${line(c, 2.5)}/><rect x="34" y="33" width="60" height="60" rx="11" fill="${c.skin}" ${line(c)}/><rect x="35.5" y="34.5" width="57" height="57" rx="9.5" fill="${c.outline}" fill-opacity=".14"/><rect x="39" y="41" width="50" height="47" rx="7" fill="${c.skin}" ${line(c, 2.2)}/><circle cx="41" cy="37.5" r="1.4" fill="${c.outline}"/><circle cx="87" cy="37.5" r="1.4" fill="${c.outline}"/><path d="M43 49L47 45" fill="none" stroke="${PAPER}" stroke-width="2" stroke-linecap="round" stroke-opacity=".5"/>`,
+  },
   // 猫猫脸：脸轮廓在脸颊两侧挑出毛簇，配宽底三角耳与猫鼻，靠「腮毛 + 耳朵 + 鼻」三件套读成猫；
   // 耳尖与毛簇都在圆形安全圈内（距中心 ≤52），压低头顶的发型与帽子也能露出耳朵。
   // 毛色不写死：skin 是毛色、cheek 是内耳色、feat 是鼻色，都跟着配色走。
@@ -381,6 +466,43 @@ export const AVATAR_PART_ART: Record<string, AvatarPartArt> = {
   'eyes-heart': { label: { zh: '爱心眼', en: 'Hearts' }, front: c => `<path d="M52 69L46 63A3.4 3.4 0 0 1 52 58.6A3.4 3.4 0 0 1 58 63ZM76 69L70 63A3.4 3.4 0 0 1 76 58.6A3.4 3.4 0 0 1 82 63Z" fill="#FF5C7A" stroke="${c.outline}" stroke-width="1.8" stroke-linejoin="round"/>` },
   // 兽瞳：白色眼白 + 金色虹膜 + 竖瞳 + 白高光；金虹膜与竖瞳是整个眼睛部件的识别点。
   'eyes-beast': { label: { zh: '兽瞳', en: 'Beast eyes' }, front: c => `<ellipse cx="52" cy="63" rx="6" ry="7.6" fill="${PAPER}" stroke="${c.feat}" stroke-width="2.5"/><ellipse cx="76" cy="63" rx="6" ry="7.6" fill="${PAPER}" stroke="${c.feat}" stroke-width="2.5"/><ellipse cx="52" cy="63" rx="4.2" ry="5.6" fill="${AVATAR_MARKER}"/><ellipse cx="76" cy="63" rx="4.2" ry="5.6" fill="${AVATAR_MARKER}"/><rect x="50.5" y="57.6" width="3" height="10.8" rx="1.5" fill="${AVATAR_INK}"/><rect x="74.5" y="57.6" width="3" height="10.8" rx="1.5" fill="${AVATAR_INK}"/><circle cx="49.8" cy="60.4" r="1.3" fill="${PAPER}"/><circle cx="73.8" cy="60.4" r="1.3" fill="${PAPER}"/>` },
+  // 蚊香眼：白底描边圆片 + 1.25 圈墨线螺旋，深浅皮肤与 40px 小尺寸下都清晰。
+  'eyes-spiral': {
+    label: { zh: '蚊香眼', en: 'Hypno spirals' },
+    front: c => {
+      const one = (cx: number) =>
+        `<circle cx="${cx}" cy="63" r="6.8" fill="${PAPER}" ${line(c, 2.2)}/>`
+        + `<path d="M${cx} 63C${cx + 2} 63 ${cx + 2} 60 ${cx - 0.5} 60C${cx - 3.8} 60 ${cx - 3.8} 66.5 ${cx + 0.5} 66.5C${cx + 4.8} 66.5 ${cx + 5.2} 61.5 ${cx + 4.2} 58.5" ${pen(AVATAR_INK, 2.2)}/>`;
+      return one(52) + one(76);
+    },
+  },
+  // 战术目镜：暗夜切角镜框 + 左眼可随 tint 变色的瞄准环 + 右眼薄荷遥测条与星标。
+  'eyes-hud': {
+    label: { zh: '战术目镜', en: 'Cyber reticle' },
+    front: c =>
+      `<path d="M46.5 56.5H57.5L60 59V67L57.5 69.5H46.5L44 67V59Z" fill="${NIGHT}" ${line(c, 2.2)}/>`
+      + `<circle cx="52" cy="63" r="4.2" fill="none" stroke="${AVATAR_BRAND}" stroke-width="1.8"/>`
+      + `<circle cx="52" cy="63" r="1.7" fill="${AVATAR_MARKER}"/>`
+      + `<path d="M52 57.5V59.5M52 66.5V68.5M46.5 63H48.5M55.5 63H57.5" ${pen(PAPER, 1.4, 'square')}/>`
+      + `<path d="M70.5 56.5H81.5L84 59V67L81.5 69.5H70.5L68 67V59Z" fill="${NIGHT}" ${line(c, 2.2)}/>`
+      + `<path d="M71.5 60H75.5M71.5 63H74.5M71.5 66H76" ${pen(MINT, 1.8, 'square')}/>`
+      + `<path d="${star(79, 63, 3.8)}" fill="${AVATAR_MARKER}"/>`,
+  },
+  // 星芒醒目：浓密上睫 + 深瞳双阶虹膜月牙（支持 tint）+ 中心荧光四角星高光。
+  'eyes-glint': {
+    label: { zh: '星芒醒目', en: 'Starlight glint' },
+    front: c => {
+      const one = (cx: number) =>
+        `<ellipse cx="${cx}" cy="63" rx="6.8" ry="7.6" fill="${PAPER}" ${line(c, 2.2)}/>`
+        + `<ellipse cx="${cx}" cy="63.5" rx="4.8" ry="5.6" fill="${NIGHT}"/>`
+        + `<path d="M${cx - 4.2} 64.5A4.4 4.4 0 0 0 ${cx + 4.2} 64.5A5.2 3.2 0 0 1 ${cx - 4.2} 64.5Z" fill="${AVATAR_BRAND}"/>`
+        + `<path d="M${cx - 2.8} 66.2A3.4 3.4 0 0 0 ${cx + 2.8} 66.2A4 2.2 0 0 1 ${cx - 2.8} 66.2Z" fill="#AD7AEE"/>`
+        + `<path d="${star(cx, 63, 4.3)}" fill="${AVATAR_MARKER}"/>`
+        + `<circle cx="${cx - 2.4}" cy="60.2" r="1.4" fill="${PAPER}"/>`
+        + `<path d="M${cx - 7.5} 61C${cx - 5.5} 54.5 ${cx + 5.5} 54.5 ${cx + 7.5} 61" ${pen(c.outline, 3)}/>`;
+      return one(52) + one(76);
+    },
+  },
   // 猫瞳：杏仁形眼白 + 竖瞳 + 品种瞳色（狸花黄绿 / 蓝猫黄铜 / 布偶蓝 / 暹罗宝石蓝 / 三花金黄）。
   // 重点色 overlay 也画在这一层（眼睛之后）：这一层被 allow 绑死在同一个品种配色上，
   // 所以「品种配色 ↔ 品种花纹 ↔ 品种瞳色」永远成套出现；overlay 在同层里挖洞露出眼睛。
@@ -398,6 +520,33 @@ export const AVATAR_PART_ART: Record<string, AvatarPartArt> = {
 
   'brows-dots': { label: { zh: '点点眉', en: 'Dots' }, front: c => `<rect x="49" y="48" width="5" height="5" fill="${c.feat}"/><rect x="74" y="48" width="5" height="5" fill="${c.feat}"/>` },
   'brows-raised': { label: { zh: '挑眉', en: 'Raised' }, front: c => `<path d="M46 52.5H57M71 50Q76.5 43 82 48" ${pen(c.feat, 3)}/>` },
+  // 创可贴眉：左眉挑弧 + 右眉斜贴珊瑚色创可贴。
+  'brows-bandaid': {
+    label: { zh: '创可贴眉', en: 'Bandaid brow' },
+    front: c =>
+      `<path d="M46 52Q51.5 47.5 57 51.5" ${pen(c.feat, 3.2)}/>`
+      + `<g transform="rotate(-15 76 49.5)">`
+      + `<rect x="67.5" y="45.5" width="17" height="8" rx="3.5" fill="${CORAL}" ${line(c, 2.2)}/>`
+      + `<rect x="72.5" y="46" width="7" height="7" fill="${NOTE}" stroke="${c.outline}" stroke-width="1.6"/>`
+      + `</g>`,
+  },
+  // 闪电眉：宽腰荧光黄 Z 形漫画闪电。
+  'brows-bolt': {
+    label: { zh: '闪电眉', en: 'Bolt brows' },
+    front: c =>
+      `<path d="M42 48L52.5 43.5L50.8 47.5L58.5 49.5L48.5 54L50.2 50ZM86 48L75.5 43.5L77.2 47.5L69.5 49.5L79.5 54L77.8 50Z" fill="${AVATAR_MARKER}" ${line(c, 2.2)}/>`,
+  },
+  // 燃魂眉：对称双叉火焰眉（外焰支持 tint，内焰荧光黄 + 眉梢星火）。
+  'brows-flame': {
+    label: { zh: '燃魂眉', en: 'Blaze brows' },
+    front: c => {
+      const half =
+        `<path d="M58 51.5C55 48.5 51 45 45.5 41.5C47 44 46.5 45.5 44.5 46C43 44.8 41.5 44.2 39.5 44.5C42.5 47.5 43.5 50 42 52.5C47.5 51 53 52 58 53Z" fill="${AVATAR_BRAND}" ${line(c, 2.2)}/>`
+        + `<path d="M55.5 51.5C52.5 49 49.5 46.8 46.5 45.2C47.2 47.2 46 48.2 44 48C45.5 49.8 46 51 45.5 51.8C49 51 52.5 51.5 55.5 51.5Z" fill="${AVATAR_MARKER}"/>`
+        + `<path d="${star(39, 41, 2.5)}" fill="${AVATAR_MARKER}"/>`;
+      return `${half}<g transform="translate(128 0) scale(-1 1)">${half}</g>`;
+    },
+  },
   // ── 嘴 ──
   'mouth-smile': { label: { zh: '微笑', en: 'Smile' }, front: c => `<path d="M56 78Q64 85 72 78" ${pen(c.feat)}/>` },
   'mouth-flat': { label: { zh: '平静', en: 'Calm' }, front: c => `<path d="M58 80H70" ${pen(c.feat)}/>` },
@@ -414,6 +563,24 @@ export const AVATAR_PART_ART: Record<string, AvatarPartArt> = {
   'mouth-teeth': { label: { zh: '龇牙', en: 'Teeth' }, front: c => `<rect x="54" y="75.5" width="20" height="10" rx="2" fill="${PAPER}" stroke="${c.feat}" stroke-width="2.5"/><path d="M54 80.5H74M60.7 75.5V85.5M67.3 75.5V85.5" stroke="${c.feat}" stroke-width="1.6"/>` },
   'mouth-mustache': { label: { zh: '八字胡', en: 'Mustache' }, front: c => `<path d="M51 78Q57 70 64 74.5Q71 70 77 78Q70 76 64 78Q58 76 51 78Z" fill="${c.hair}" ${line(c, 2)}/><path d="M60 83Q64 85.5 68 83" ${pen(c.feat, 2.6)}/>` },
   'mouth-goldtooth': { label: { zh: '金牙', en: 'Gold tooth' }, front: c => `<path d="M54 76H74Q74 87 64 87Q54 87 54 76Z" fill="${c.feat}"/><rect x="57" y="76" width="14" height="3.5" fill="${PAPER}"/><rect x="65.5" y="76" width="4" height="4.5" fill="${GOLD}" stroke="${AVATAR_INK}" stroke-width="1"/>` },
+  // 小虎牙：墨色口腔 + 一对白尖牙 + 珊瑚舌尖，全配色高对比。
+  'mouth-fangs': {
+    label: { zh: '小虎牙', en: 'Vampire fangs' },
+    front: c =>
+      `<path d="M54 77H74C74 84.5 69.5 87 64 87C58.5 87 54 84.5 54 77Z" fill="${AVATAR_INK}" ${line(c, 2.2)}/>`
+      + `<path d="M59 85.5Q64 81.5 69 85.5Q64 87 59 85.5Z" fill="${CORAL}"/>`
+      + `<path d="M56.8 77.2H61.2L59 83.2ZM66.8 77.2H71.2L69 83.2Z" fill="${PAPER}"/>`
+      + `<path d="M52.5 76.5Q54 77 55 77.5M75.5 76.5Q74 77 73 77.5" ${pen(c.feat, 2.4)}/>`,
+  },
+  // 泡泡糖：嘟嘴吹出带高光弧的珊瑚色大泡泡。
+  'mouth-bubblegum': {
+    label: { zh: '泡泡糖', en: 'Bubblegum' },
+    front: c =>
+      `<path d="M57.5 78.2Q61.5 79.2 59.5 80.5Q61.5 81.8 57.5 82.8" ${pen(c.feat, 2.5)}/>`
+      + `<circle cx="68.5" cy="81" r="7.8" fill="${CORAL}" ${line(c, 2.5)}/>`
+      + `<path d="M67 76A4.8 4.8 0 0 1 73.1 79.8" ${pen(PAPER, 2.1)}/>`
+      + `<circle cx="73.4" cy="82.4" r="1.1" fill="${PAPER}"/>`,
+  },
   // ── 发型 ──
   'hair-none': { label: { zh: '光头', en: 'Bald' } },
   'hair-crop': { label: { zh: '寸头', en: 'Crop' }, front: c => `<path d="M35 58V50C35 36 47 28 64 28C81 28 93 36 93 50V58H87L85 46H43L41 58Z" fill="${c.hair}" ${line(c)}/>` },
@@ -446,6 +613,30 @@ export const AVATAR_PART_ART: Record<string, AvatarPartArt> = {
     label: { zh: '狼尾挑染', en: 'Wolf cut' },
     back: c => `${wolfLocks(c)}<g transform="translate(128 0) scale(-1 1)">${wolfLocks(c)}</g><path d="M92 76C94 84 95 90 93 97L88 96C90 89 89 84 87 77Z" fill="${AVATAR_MARKER}" ${line(c, 2)}/>`,
     front: c => `<path d="M34 54C34 34 47 26 64 26C81 26 94 34 94 54L85 47L78 53L66 46L57 53L47 47Z" fill="${c.hair}" ${line(c)}/><path d="M48 27L53 30L45 46L41 43Z" fill="${AVATAR_MARKER}" ${line(c, 2)}/><path d="M62 30C58 25 54.5 21 56 14C59.5 12 63 15 62 20C61.4 23.5 64.5 27 66 30Z" fill="${c.hair}" ${line(c)}/>`,
+  },
+  // 双丸子头：后层对称高丸子配螺旋发纹，前层中分八字刘海 + 斜绑品牌紫发圈（支持幸运色 tint）。
+  'hair-space-buns': {
+    label: { zh: '双丸子头', en: 'Space buns' },
+    back: c => `<circle cx="39" cy="29" r="10" fill="${c.hair}" ${line(c)}/><circle cx="89" cy="29" r="10" fill="${c.hair}" ${line(c)}/><path d="M35.5 27.5C36.5 24 41.5 24 42.5 28C42.5 31 39 32.5 37 31" ${pen(c.outline, 1.8)}/><path d="M92.5 27.5C91.5 24 86.5 24 85.5 28C85.5 31 89 32.5 91 31" ${pen(c.outline, 1.8)}/>`,
+    front: c => `<path d="M35 54C35 37 47 29 64 29C81 29 93 37 93 54C83 48 72 44 64 38C56 44 45 48 35 54Z" fill="${c.hair}" ${line(c)}/><rect x="38" y="33" width="12" height="5" rx="2.5" transform="rotate(-36 44 35.5)" fill="${AVATAR_BRAND}" ${line(c, 2)}/><rect x="78" y="33" width="12" height="5" rx="2.5" transform="rotate(36 84 35.5)" fill="${AVATAR_BRAND}" ${line(c, 2)}/>`,
+  },
+  // 公主切：后层微张长直发，前层齐刘海 + 垂颊直角切发 + 品牌紫一字发夹。
+  'hair-hime': {
+    label: { zh: '公主切', en: 'Hime cut' },
+    back: c => `<path d="M27 106L30 52C30 34 45 25 64 25C83 25 98 34 98 52L101 106Z" fill="${c.hair}" ${line(c)}/>`,
+    front: c => `<path d="M31 86V50C31 34 45 27 64 27C83 27 97 34 97 50V86H88V45H40V86Z" fill="${c.hair}" ${line(c)}/><path d="M43 38H85" fill="none" stroke="${PAPER}" stroke-width="3" stroke-linecap="round" stroke-opacity=".18"/><rect x="33" y="50" width="6" height="3.2" rx="1" fill="${AVATAR_BRAND}" ${line(c, 1.8)}/><rect x="89" y="50" width="6" height="3.2" rx="1" fill="${AVATAR_BRAND}" ${line(c, 1.8)}/>`,
+  },
+  // 双麻花辫：后层四节编织辫配蝴蝶结，前层中分弧形刘海与编发纹。
+  'hair-braids': {
+    label: { zh: '双麻花辫', en: 'Twin braids' },
+    back: c => `<path d="M32 60C32 37 45 26 64 26C83 26 96 37 96 60Z" fill="${c.hair}" ${line(c)}/>${braidLinks(c)}<g transform="translate(128 0) scale(-1 1)">${braidLinks(c)}</g>`,
+    front: c => `<path d="M34 52C34 35 46 27 64 27C82 27 94 35 94 52C85 45 73 43 64 38C55 43 43 45 34 52Z" fill="${c.hair}" ${line(c)}/><path d="M64 28V38M46 33C49 37 53 38 56 35M82 33C79 37 75 38 72 35" ${pen(c.outline, 2)}/>`,
+  },
+  // 闪电呆毛（传说）：后层后掠利落鬓角尖梢，前层不对称锯齿刘海 + 双色可染色挑染 + 荧光黄闪电呆毛。
+  'hair-lightning': {
+    label: { zh: '闪电呆毛', en: 'Lightning cut' },
+    back: c => `<path d="M34 44C26 52 22 68 23 82L18 76C22 86 28 91 34 89L39 74Z" fill="${c.hair}" ${line(c)}/><path d="M94 44C102 52 106 68 105 82L110 76C106 86 100 91 94 89L89 74Z" fill="${c.hair}" ${line(c)}/><path d="M33 56C33 35 46 26 64 26C82 26 95 35 95 56Z" fill="${c.hair}" ${line(c)}/>`,
+    front: c => `<path d="M33 56C33 35 46 26 64 26C82 26 95 35 95 54L87 46L81 52L70 43L61 52L51 44L41 53Z" fill="${c.hair}" ${line(c)}/><path d="M47 28L55 31L46 49L40 46Z" fill="${AVATAR_BRAND}" ${line(c, 2)}/><path d="M48 31L52 32.5L46 45L43 44Z" fill="${BRAND_500}"/><path d="M61 28L57 18L64 18L61 10L74 16L66 17L70 28Z" fill="${AVATAR_MARKER}" ${line(c, 2.4)}/>`,
   },
   // ── 猫猫品种毛冠（普通档）：只盖住猫头顶，品种花纹画在前额 ──
   // 冠底色跟着配色走（skin 是毛色），花纹用配色的花纹色（hair），
@@ -512,6 +703,26 @@ export const AVATAR_PART_ART: Record<string, AvatarPartArt> = {
     label: { zh: '赛博双球耳麦', en: 'Cyber globes' },
     front: c => `<path d="M28 64H38M100 64H90" fill="none" stroke="${c.outline}" stroke-width="4.5" stroke-linecap="round"/><path d="M28 64H37M100 64H91" fill="none" stroke="${AVATAR_BRAND}" stroke-width="2.4" stroke-linecap="round"/><circle cx="28" cy="64" r="8.5" fill="${AVATAR_BRAND}" stroke="${c.outline}" stroke-width="2.8"/><circle cx="100" cy="64" r="8.5" fill="${AVATAR_BRAND}" stroke="${c.outline}" stroke-width="2.8"/><circle cx="28" cy="64" r="5" fill="${NIGHT}" stroke="${AVATAR_MARKER}" stroke-width="1.8"/><circle cx="100" cy="64" r="5" fill="${NIGHT}" stroke="${AVATAR_MARKER}" stroke-width="1.8"/><circle cx="28" cy="64" r="2.5" fill="${GOLD}"/><circle cx="100" cy="64" r="2.5" fill="${GOLD}"/><path d="M23 60C24 57 28 56.5 31 58M95 60C96 57 100 56.5 103 58" fill="none" stroke="${PAPER}" stroke-width="1.8" stroke-linecap="round"/>`,
   },
+  // 创可贴：右颊斜贴的卡通创可贴，避开眼镜与嘴巴。
+  'acc-bandaid': {
+    label: { zh: '创可贴', en: 'Bandaid' },
+    front: c => `<g transform="rotate(-18 81 75)"><rect x="74" y="71.6" width="14" height="6.8" rx="3" fill="${PAPER}" ${line(c, 2.2)}/><rect x="78.5" y="72" width="5" height="6" fill="${CORAL}" stroke="${c.outline}" stroke-width="1.5"/><path d="M76.2 74h.1M76.2 76h.1M85.8 74h.1M85.8 76h.1" ${pen(c.outline, 1.4)}/></g>`,
+  },
+  // 头顶小鸭：趴在头顶的荧光黄小鸭，仅搭配有平顺发顶的发型避免悬空。
+  'acc-duckling': {
+    label: { zh: '头顶小鸭', en: 'Head duckling' },
+    front: c => `<path d="M55 29C51 29 49 25 51 21C52 19 55 19 56 20C57 15 61 13 65 13C70 13 73 16 73 21C73 26 70 29 65 29Z" fill="${AVATAR_MARKER}" ${line(c, 2.5)}/><path d="M72 17L78 18.5L72 20.5Z" fill="${CORAL}" ${line(c, 2)}/><path d="M56 23C58 26 63 26 64 23" ${pen(c.outline, 2)}/><circle cx="68" cy="17.5" r="1.4" fill="${AVATAR_INK}"/><path d="M58 29.5H61M64 29.5H67" ${pen(CORAL, 2.4)}/>`,
+  },
+  // 赛博护目镜：三层可染色紫调镜片（#750EE4/#914BF0/#AD7AEE）配荧光黄 HUD 准星与斜切高光。
+  'acc-visor': {
+    label: { zh: '赛博护目镜', en: 'Cyber visor' },
+    front: c => `<rect x="33" y="58.5" width="6" height="7.5" rx="1.5" fill="${NIGHT}" ${line(c, 2.2)}/><rect x="89" y="58.5" width="6" height="7.5" rx="1.5" fill="${NIGHT}" ${line(c, 2.2)}/><path d="M37 56H91L88 67L72 68L64 64L56 68L40 67Z" fill="${AVATAR_BRAND}" ${line(c, 2.5)}/><path d="M40 58H88L87 60.5H41Z" fill="#AD7AEE"/><path d="M42 63.5H56L54.5 66H43Z" fill="${BRAND_500}"/><path d="M45 65.5L51 58.5M49.5 65.5L54 60" stroke="${PAPER}" stroke-width="2" stroke-linecap="round"/><path d="M77 60.5H83V64.5" ${pen(AVATAR_MARKER, 1.8, 'square')}/><circle cx="75" cy="62.5" r="1.3" fill="${AVATAR_MARKER}"/>`,
+  },
+  // 复古相机（传说）：胸前安全区 [36,92]×[98,122] 内的旁轴相机挂件，含品牌紫家族可染色挂绳与镜头镀膜。
+  'acc-camera': {
+    label: { zh: '复古相机', en: 'Vintage camera' },
+    front: () => `<path d="M51 98V105M77 98V105" ${pen(AVATAR_BRAND, 3, 'square')}/><rect x="50" y="100.5" width="5" height="3" rx="1" fill="${CORAL}" ${inkLine(1.8)}/><rect x="46" y="103" width="36" height="19" rx="3" fill="${AVATAR_BRAND}" ${inkLine(2.4)}/><path d="M46 106C46 104.3 47.3 103 49 103H79C80.7 103 82 104.3 82 106V108.5H46Z" fill="${PAPER}" ${inkLine(2.4)}/><rect x="51" y="104.5" width="5" height="3" fill="${AVATAR_INK}"/><rect x="72" y="104.5" width="5" height="3" fill="${AVATAR_MARKER}" stroke="${AVATAR_INK}" stroke-width="1.2"/><rect x="74" y="109.5" width="6.5" height="11" rx="1.2" fill="#4E11A1"/><circle cx="63" cy="114.5" r="6.8" fill="${PAPER}" ${inkLine(2.2)}/><circle cx="63" cy="114.5" r="4.6" fill="${AVATAR_INK}"/><circle cx="63" cy="114.5" r="2.6" fill="#AD7AEE"/><circle cx="61.5" cy="113" r="1.1" fill="${PAPER}"/>`,
+  },
   // ── 特效 ──
   'fx-none': { label: { zh: '无', en: 'None' } },
   // 气泡：三颗大小不一的空心圆沿右上→左下的弧线排布，最大径 8。
@@ -533,6 +744,34 @@ export const AVATAR_PART_ART: Record<string, AvatarPartArt> = {
   'fx-keyboard': { label: { zh: '键盘', en: 'Keyboard' }, front: () => `<rect x="16" y="105" width="96" height="21" fill="#2B2E38" stroke="${AVATAR_INK}" stroke-width="2.5"/><path d="${KEYS}" fill="${PAPER}" fill-opacity=".85"/><rect x="40" y="121" width="48" height="2.5" fill="${AVATAR_MARKER}"/>` },
   'fx-rainbow': { label: { zh: '彩虹光环', en: 'Rainbow halo' }, front: () => `<ellipse cx="64" cy="16" rx="24" ry="7" fill="none" stroke="${AVATAR_INK}" stroke-width="12"/><ellipse cx="64" cy="16" rx="24" ry="7" fill="none" stroke="${MINT}" stroke-width="9"/><ellipse cx="64" cy="16" rx="24" ry="7" fill="none" stroke="${AVATAR_MARKER}" stroke-width="6"/><ellipse cx="64" cy="16" rx="24" ry="7" fill="none" stroke="${AVATAR_BRAND}" stroke-width="2.6"/>` },
   'fx-crown': { label: { zh: '皇冠', en: 'Crown' }, front: () => `<path d="M45 37L43 15L54 25L64 10L74 25L85 15L83 37Z" fill="${GOLD}" stroke="${AVATAR_INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="64" cy="29" r="3.4" fill="${AVATAR_BRAND}"/><rect x="50" y="29" width="4" height="4" fill="${PAPER}"/><rect x="74" y="29" width="4" height="4" fill="${PAPER}"/>` },
+  'fx-manga-speed': {
+    label: { zh: '漫画速度线', en: 'Speedlines' },
+    back: () => SPEED_LINES,
+  },
+  'fx-raincloud': {
+    label: { zh: '小乌云', en: 'Raincloud' },
+    back: () => `<path d="M41 28V96M87 28V96" fill="none" stroke="${BRAND_500}" stroke-width="2.4" stroke-dasharray="4 5" stroke-linecap="round" stroke-opacity=".65"/>`,
+    front: () => `<path d="M47 23C43 23 41 19 44 16C44 12 49 10 53 12C56 8 63 8 66 12C70 9 76 11 77 15C81 15 84 19 81 23Z" fill="${SKY}" stroke="${AVATAR_INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M46 21C54 22.5 72 22.5 80 21" fill="none" stroke="#AD7AEE" stroke-width="2.5" stroke-linecap="round"/><path d="M51 26V35M63 26V35M75 26V35" fill="none" stroke="${AVATAR_INK}" stroke-width="4.2" stroke-dasharray="3 3.5" stroke-linecap="round"/><path d="M51 26V35M63 26V35M75 26V35" fill="none" stroke="${SKY}" stroke-width="2" stroke-dasharray="3 3.5" stroke-linecap="round"/>`,
+  },
+  'fx-retro-popup': {
+    label: { zh: '复古弹窗', en: 'Retro popup' },
+    front: () => `<rect x="76.5" y="25.5" width="25" height="16" fill="${AVATAR_INK}"/><rect x="74" y="23" width="25" height="16" fill="${PAPER}" stroke="${AVATAR_INK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M74 23H99V28.5H74Z" fill="${AVATAR_BRAND}" stroke="${AVATAR_INK}" stroke-width="2" stroke-linejoin="round"/><path d="M94 24.7L96.6 27.3M96.6 24.7L94 27.3" fill="none" stroke="${PAPER}" stroke-width="1.4" stroke-linecap="round"/><rect x="77.5" y="31.5" width="18" height="4" fill="#AD7AEE" fill-opacity=".35"/><path d="M78.5 33.5H94.5" fill="none" stroke="${AVATAR_BRAND}" stroke-width="2.2" stroke-dasharray="3 2" stroke-linecap="butt"/><path d="M93 34L93 45L96.2 42L98.5 46.5L100.5 45.5L98.2 41L102 40.5Z" fill="${AVATAR_MARKER}" stroke="${AVATAR_INK}" stroke-width="1.8" stroke-linejoin="round"/>`,
+  },
+  'fx-paper-plane': {
+    label: { zh: '纸飞机', en: 'Paper plane' },
+    back: () => `<path d="M98 92C112 78 110 52 96 40C78 24 44 24 28 42C14 58 16 80 32 94" fill="none" stroke="${AVATAR_INK}" stroke-width="5" stroke-dasharray="5 4.5" stroke-linecap="round"/><path d="M98 92C112 78 110 52 96 40C78 24 44 24 28 42C14 58 16 80 32 94" fill="none" stroke="${BRAND_500}" stroke-width="2.6" stroke-dasharray="5 4.5" stroke-linecap="round"/>`,
+    front: () => `<path d="M32 94C52 108 82 106 96 86C106 72 102 50 86 33" fill="none" stroke="${AVATAR_INK}" stroke-width="5" stroke-dasharray="5 4.5" stroke-linecap="round"/><path d="M32 94C52 108 82 106 96 86C106 72 102 50 86 33" fill="none" stroke="${BRAND_500}" stroke-width="2.6" stroke-dasharray="5 4.5" stroke-linecap="round"/><path d="M79 30L99 22L88 33Z" fill="${PAPER}" stroke="${AVATAR_INK}" stroke-width="2" stroke-linejoin="round"/><path d="M84 31L99 22L92 38Z" fill="#AD7AEE" stroke="${AVATAR_INK}" stroke-width="2" stroke-linejoin="round"/><path d="M84 31L88 33L90 36Z" fill="${AVATAR_BRAND}"/>`,
+  },
+  'fx-confetti': {
+    label: { zh: '彩纸喷射', en: 'Confetti burst' },
+    back: () => `<path d="M13 102L21 94L24 104Z" fill="#AD7AEE" fill-opacity=".4"/><path d="M115 102L107 94L104 104Z" fill="${AVATAR_MARKER}" fill-opacity=".45"/>`,
+    front: () => `${confettiBurst()}<g transform="translate(128 0) scale(-1 1)">${confettiBurst()}</g><path d="M94 46L101 50L93 53Z" fill="${AVATAR_MARKER}" stroke="${AVATAR_INK}" stroke-width="1.8" stroke-linejoin="round"/>`,
+  },
+  'fx-vinyl-aura': {
+    label: { zh: '黑胶光环', en: 'Vinyl aura' },
+    back: () => `<circle cx="64" cy="60" r="51" fill="none" stroke="${BRAND_500}" stroke-width="3"/><path fill-rule="evenodd" d="M64 10A50 50 0 1 0 64 110A50 50 0 1 0 64 10ZM64 46A14 14 0 1 1 64 74A14 14 0 1 1 64 46Z" fill="${NIGHT}" stroke="${AVATAR_INK}" stroke-width="2.5"/><circle cx="64" cy="60" r="44" fill="none" stroke="#AD7AEE" stroke-width="1.5" stroke-opacity=".55" stroke-dasharray="18 8 42 10" stroke-linecap="butt"/><circle cx="64" cy="60" r="38" fill="none" stroke="${PAPER}" stroke-width="1.4" stroke-opacity=".35" stroke-dasharray="26 14" stroke-linecap="butt"/><circle cx="64" cy="60" r="32" fill="none" stroke="${BRAND_500}" stroke-width="1.8" stroke-opacity=".6" stroke-dasharray="14 22" stroke-linecap="butt"/><path d="M75 40.9L88 18.4A48 48 0 0 1 104.7 34.6L82.7 48.3A22 22 0 0 0 75 40.9ZM53 79.1L40 101.6A48 48 0 0 1 23.3 85.4L45.3 71.7A22 22 0 0 0 53 79.1Z" fill="${PAPER}" fill-opacity=".14"/><circle cx="64" cy="60" r="24" fill="${AVATAR_BRAND}" stroke="${AVATAR_MARKER}" stroke-width="2"/><path d="M98 26L104 44L101 53" fill="none" stroke="${AVATAR_INK}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M98 26L104 44L101 53" fill="none" stroke="${PAPER}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="98" cy="26" r="4.5" fill="${GOLD}" stroke="${AVATAR_INK}" stroke-width="2"/><rect x="98" y="50.5" width="5" height="6" rx="1" transform="rotate(16 100.5 53.5)" fill="${AVATAR_MARKER}" stroke="${AVATAR_INK}" stroke-width="1.6"/>`,
+    front: () => `<path d="M20 34A51 51 0 0 1 32 21M108 86A51 51 0 0 1 96 99" fill="none" stroke="${AVATAR_INK}" stroke-width="5" stroke-linecap="round"/><path d="M20 34A51 51 0 0 1 32 21M108 86A51 51 0 0 1 96 99" fill="none" stroke="${AVATAR_MARKER}" stroke-width="2.6" stroke-linecap="round"/><path d="${star(26, 25, 4.5)}" fill="${AVATAR_MARKER}" stroke="${AVATAR_INK}" stroke-width="1.6" stroke-linejoin="round"/>`,
+  },
 };
 
 /** 部件中文/英文名，配色与其他部件统一查询。 */

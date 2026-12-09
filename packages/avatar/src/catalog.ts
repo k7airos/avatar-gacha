@@ -34,13 +34,14 @@ export interface AvatarPartMeta {
 
 // 组合约束：帽子只搭配贴头或垂在帽檐下的发型；皇冠与光环要露出头顶；耳机不压莫西干与双马尾；键盘/围巾/蝴蝶结互不遮挡。
 const FLAT_HAIR = ['hair-none', 'hair-crop', 'hair-bob', 'hair-swoop'];
-const HAT_HAIR = [...FLAT_HAIR, 'hair-long', 'hair-ponytail'];
-const CROWN_HAIR = [...FLAT_HAIR, 'hair-long', 'hair-curls', 'hair-ponytail', 'hair-twintails'];
-const CROWN_SAFE_ACCESSORY = ['acc-none', 'acc-glasses', 'acc-pin', 'acc-shades', 'acc-shades-gold', 'acc-round-glasses', 'acc-earring', 'acc-pencil', 'acc-monocle', 'acc-lanyard', 'acc-pin-gold'];
-const HEADPHONE_HAIR = ['hair-none', 'hair-crop', 'hair-bob', 'hair-swoop', 'hair-bun', 'hair-spiky', 'hair-afro', 'hair-long', 'hair-curls', 'hair-ponytail'];
-const KEYBOARD_ACCESSORY = ['acc-none', 'acc-glasses', 'acc-beanie', 'acc-cap', 'acc-headphones', 'acc-shades', 'acc-round-glasses', 'acc-earring', 'acc-pencil', 'acc-bucket', 'acc-monocle', 'acc-shades-gold', 'acc-vr'];
-const SCARF_ACCESSORY = ['acc-none', 'acc-glasses', 'acc-round-glasses', 'acc-earring', 'acc-pencil', 'acc-beanie', 'acc-pin', 'acc-cap', 'acc-headphones', 'acc-bucket', 'acc-shades', 'acc-shades-gold', 'acc-monocle', 'acc-vr', 'acc-pin-gold', 'acc-beret', 'acc-scarf-red'];
-const BOWTIE_ACCESSORY = ['acc-none', 'acc-glasses', 'acc-round-glasses', 'acc-earring', 'acc-pencil', 'acc-beanie', 'acc-cap', 'acc-headphones', 'acc-shades', 'acc-shades-gold', 'acc-monocle', 'acc-vr', 'acc-beret', 'acc-pin', 'acc-pin-gold', 'acc-bowtie'];
+const HAT_HAIR = [...FLAT_HAIR, 'hair-long', 'hair-ponytail', 'hair-hime', 'hair-braids'];
+const CROWN_HAIR = [...FLAT_HAIR, 'hair-long', 'hair-curls', 'hair-ponytail', 'hair-twintails', 'hair-hime', 'hair-braids'];
+const CROWN_SAFE_ACCESSORY = ['acc-none', 'acc-glasses', 'acc-pin', 'acc-shades', 'acc-shades-gold', 'acc-round-glasses', 'acc-earring', 'acc-pencil', 'acc-monocle', 'acc-lanyard', 'acc-pin-gold', 'acc-bandaid', 'acc-visor', 'acc-camera'];
+const HEADPHONE_HAIR = ['hair-none', 'hair-crop', 'hair-bob', 'hair-swoop', 'hair-bun', 'hair-spiky', 'hair-afro', 'hair-long', 'hair-curls', 'hair-ponytail', 'hair-hime'];
+const DUCKLING_HAIR = ['hair-crop', 'hair-bob', 'hair-swoop', 'hair-long', 'hair-curls', 'hair-ponytail', 'hair-twintails', 'hair-bob-brown', 'hair-hime', 'hair-braids'];
+const KEYBOARD_ACCESSORY = ['acc-none', 'acc-glasses', 'acc-beanie', 'acc-cap', 'acc-headphones', 'acc-shades', 'acc-round-glasses', 'acc-earring', 'acc-pencil', 'acc-bucket', 'acc-monocle', 'acc-shades-gold', 'acc-vr', 'acc-bandaid', 'acc-duckling', 'acc-visor'];
+const SCARF_ACCESSORY = ['acc-none', 'acc-glasses', 'acc-round-glasses', 'acc-earring', 'acc-pencil', 'acc-beanie', 'acc-pin', 'acc-cap', 'acc-headphones', 'acc-bucket', 'acc-shades', 'acc-shades-gold', 'acc-monocle', 'acc-vr', 'acc-pin-gold', 'acc-beret', 'acc-scarf-red', 'acc-bandaid', 'acc-duckling', 'acc-visor', 'acc-camera'];
+const BOWTIE_ACCESSORY = ['acc-none', 'acc-glasses', 'acc-round-glasses', 'acc-earring', 'acc-pencil', 'acc-beanie', 'acc-cap', 'acc-headphones', 'acc-shades', 'acc-shades-gold', 'acc-monocle', 'acc-vr', 'acc-beret', 'acc-pin', 'acc-pin-gold', 'acc-bowtie', 'acc-bandaid', 'acc-duckling', 'acc-visor', 'acc-camera'];
 
 // ── 猫猫品种定义（数据驱动生成 palette / eyes / hair 与品种子套装，保证快照一致） ──
 const CAT_BREED_SPECS = [
@@ -75,6 +76,8 @@ export const AVATAR_PARTS: AvatarPartMeta[] = [
   { id: 'bg-starfield', slot: 'bg', rarity: 'legendary' },
   { id: 'bg-sunrise', slot: 'bg', rarity: 'legendary' },
   { id: 'bg-deep-sea', slot: 'bg', rarity: 'rare' },
+  { id: 'bg-riso-halftone', slot: 'bg', rarity: 'rare' },
+  { id: 'bg-synth-horizon', slot: 'bg', rarity: 'epic' },
   // 配色（肤色 / 主色）
   { id: 'pal-note', slot: 'palette', rarity: 'common' },
   { id: 'pal-lilac', slot: 'palette', rarity: 'common' },
@@ -90,6 +93,9 @@ export const AVATAR_PARTS: AvatarPartMeta[] = [
   { id: 'pal-deep-blue', slot: 'palette', rarity: 'rare' },
   { id: 'pal-brand', slot: 'palette', rarity: 'epic' },
   { id: 'pal-gold', slot: 'palette', rarity: 'legendary' },
+  { id: 'pal-caramel', slot: 'palette', rarity: 'rare' },
+  { id: 'pal-cyber-night', slot: 'palette', rarity: 'epic' },
+  { id: 'pal-royal-gold', slot: 'palette', rarity: 'legendary' },
   ...CAT_BREEDS.map(breed => ({ id: `pal-cat-${breed}`, slot: 'palette' as const, rarity: 'common' as const, allow: { face: CAT_FACES, mouth: CAT_MOUTHS } })),
   // 脸型
   { id: 'face-round', slot: 'face', rarity: 'common' },
@@ -101,6 +107,8 @@ export const AVATAR_PARTS: AvatarPartMeta[] = [
   { id: 'face-shield', slot: 'face', rarity: 'rare' },
   { id: 'face-jaw', slot: 'face', rarity: 'rare' },
   { id: 'face-plump', slot: 'face', rarity: 'common' },
+  { id: 'face-elf', slot: 'face', rarity: 'rare' },
+  { id: 'face-bot', slot: 'face', rarity: 'epic' },
   { id: 'face-cat', slot: 'face', rarity: 'legendary', weight: 1 },
   { id: 'face-cat-plain', slot: 'face', rarity: 'common', weight: 0.35, allow: { eyes: [...CAT_EYES, 'eyes-beast', 'eyes-dot', 'eyes-happy', 'eyes-square', 'eyes-oval', 'eyes-sleepy', 'eyes-big', 'eyes-line'], hair: ['hair-none', ...CAT_CROWNS, 'hair-crop', 'hair-bob', 'hair-swoop', 'hair-long', 'hair-curls'], brows: ['brows-none', 'brows-flat', 'brows-arch', 'brows-dots'] } },
   // 眼睛
@@ -118,6 +126,9 @@ export const AVATAR_PARTS: AvatarPartMeta[] = [
   { id: 'eyes-star', slot: 'eyes', rarity: 'epic' },
   { id: 'eyes-heart', slot: 'eyes', rarity: 'epic' },
   { id: 'eyes-beast', slot: 'eyes', rarity: 'legendary', weight: 1 },
+  { id: 'eyes-spiral', slot: 'eyes', rarity: 'rare' },
+  { id: 'eyes-hud', slot: 'eyes', rarity: 'epic' },
+  { id: 'eyes-glint', slot: 'eyes', rarity: 'legendary' },
   ...CAT_BREEDS.map(breed => ({ id: `eyes-cat-${breed}`, slot: 'eyes' as const, rarity: 'common' as const, weight: 1, allow: { palette: [`pal-cat-${breed}`], face: CAT_FACES } })),
   // 眉毛
   { id: 'brows-none', slot: 'brows', rarity: 'common', weight: 1.5 },
@@ -127,6 +138,9 @@ export const AVATAR_PARTS: AvatarPartMeta[] = [
   { id: 'brows-angry', slot: 'brows', rarity: 'rare' },
   { id: 'brows-thick', slot: 'brows', rarity: 'rare' },
   { id: 'brows-raised', slot: 'brows', rarity: 'rare' },
+  { id: 'brows-bandaid', slot: 'brows', rarity: 'rare' },
+  { id: 'brows-bolt', slot: 'brows', rarity: 'epic' },
+  { id: 'brows-flame', slot: 'brows', rarity: 'legendary' },
   // 嘴
   { id: 'mouth-smile', slot: 'mouth', rarity: 'common' },
   { id: 'mouth-flat', slot: 'mouth', rarity: 'common' },
@@ -140,6 +154,8 @@ export const AVATAR_PARTS: AvatarPartMeta[] = [
   { id: 'mouth-mustache', slot: 'mouth', rarity: 'rare' },
   { id: 'mouth-tongue', slot: 'mouth', rarity: 'epic' },
   { id: 'mouth-goldtooth', slot: 'mouth', rarity: 'epic' },
+  { id: 'mouth-fangs', slot: 'mouth', rarity: 'rare' },
+  { id: 'mouth-bubblegum', slot: 'mouth', rarity: 'epic' },
   // 发型
   { id: 'hair-none', slot: 'hair', rarity: 'common', weight: 0.5 },
   { id: 'hair-crop', slot: 'hair', rarity: 'common' },
@@ -157,6 +173,10 @@ export const AVATAR_PARTS: AvatarPartMeta[] = [
   { id: 'hair-bob-brown', slot: 'hair', rarity: 'rare' },
   // 蓬蓬云朵发：棉花糖般的连绵积云发团，右上方悬浮一朵小云。
   { id: 'hair-cloud', slot: 'hair', rarity: 'rare' },
+  { id: 'hair-space-buns', slot: 'hair', rarity: 'rare' },
+  { id: 'hair-hime', slot: 'hair', rarity: 'rare' },
+  { id: 'hair-braids', slot: 'hair', rarity: 'epic' },
+  { id: 'hair-lightning', slot: 'hair', rarity: 'legendary' },
   ...CAT_BREEDS.map(breed => ({ id: `hair-cat-${breed}`, slot: 'hair' as const, rarity: 'common' as const, allow: { palette: [`pal-cat-${breed}`], face: CAT_FACES } })),
   // 配饰
   { id: 'acc-none', slot: 'accessory', rarity: 'common', weight: 5 },
@@ -181,6 +201,10 @@ export const AVATAR_PARTS: AvatarPartMeta[] = [
   { id: 'acc-scarf-red', slot: 'accessory', rarity: 'epic', allow: { accessory: SCARF_ACCESSORY } },
   // 赛博双球耳麦：面部两侧悬浮的机械发光双球。
   { id: 'acc-cyber-globes', slot: 'accessory', rarity: 'epic', allow: { hair: HEADPHONE_HAIR } },
+  { id: 'acc-bandaid', slot: 'accessory', rarity: 'common' },
+  { id: 'acc-duckling', slot: 'accessory', rarity: 'rare', allow: { hair: DUCKLING_HAIR } },
+  { id: 'acc-visor', slot: 'accessory', rarity: 'epic' },
+  { id: 'acc-camera', slot: 'accessory', rarity: 'legendary' },
   // 特效
   { id: 'fx-none', slot: 'effect', rarity: 'common', weight: 8 },
   { id: 'fx-bubble', slot: 'effect', rarity: 'common' },
@@ -197,6 +221,12 @@ export const AVATAR_PARTS: AvatarPartMeta[] = [
   { id: 'fx-halo', slot: 'effect', rarity: 'legendary', allow: { hair: CROWN_HAIR, accessory: CROWN_SAFE_ACCESSORY } },
   { id: 'fx-crown', slot: 'effect', rarity: 'legendary', allow: { hair: CROWN_HAIR, accessory: CROWN_SAFE_ACCESSORY } },
   { id: 'fx-rainbow', slot: 'effect', rarity: 'legendary', allow: { hair: CROWN_HAIR, accessory: CROWN_SAFE_ACCESSORY } },
+  { id: 'fx-manga-speed', slot: 'effect', rarity: 'common', weight: 1 },
+  { id: 'fx-raincloud', slot: 'effect', rarity: 'rare', allow: { hair: CROWN_HAIR, accessory: CROWN_SAFE_ACCESSORY } },
+  { id: 'fx-retro-popup', slot: 'effect', rarity: 'rare' },
+  { id: 'fx-paper-plane', slot: 'effect', rarity: 'epic' },
+  { id: 'fx-confetti', slot: 'effect', rarity: 'epic' },
+  { id: 'fx-vinyl-aura', slot: 'effect', rarity: 'legendary' },
 ];
 
 /** 默认防刷与经济常量（商业化主站基线，保持快照兼容）。 */

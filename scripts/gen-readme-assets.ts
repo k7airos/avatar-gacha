@@ -121,12 +121,11 @@ function buildHero(): string {
       }),
     },
     {
-      label: 'CYBER-DEV',
+      label: 'SYNTH-BOT',
       shape: 'circle',
-      tint: '#2563EB',
-      spec: makeSpec('epic', 'pal-deep-blue', {
-        bg: 'bg-terminal', face: 'face-square', eyes: 'eyes-dot', brows: 'brows-flat',
-        mouth: 'mouth-smirk', hair: 'hair-spiky', accessory: 'acc-vr', effect: 'fx-code',
+      spec: makeSpec('epic', 'pal-cyber-night', {
+        bg: 'bg-synth-horizon', face: 'face-bot', eyes: 'eyes-hud', brows: 'brows-bolt',
+        mouth: 'mouth-smirk', hair: 'hair-none', accessory: 'acc-visor', effect: 'fx-vinyl-aura',
       }),
     },
     {
@@ -154,20 +153,20 @@ function buildHero(): string {
       }),
     },
     {
-      label: 'LO-FI',
+      label: 'ELFIN-AIR',
       shape: 'circle',
       tint: '#059669',
-      spec: makeSpec('rare', 'pal-mint', {
-        bg: 'bg-polka', face: 'face-egg', eyes: 'eyes-happy', brows: 'brows-dots',
-        mouth: 'mouth-whistle', hair: 'hair-cloud', accessory: 'acc-headphones', effect: 'fx-music',
+      spec: makeSpec('rare', 'pal-caramel', {
+        bg: 'bg-riso-halftone', face: 'face-elf', eyes: 'eyes-glint', brows: 'brows-arch',
+        mouth: 'mouth-fangs', hair: 'hair-braids', accessory: 'acc-bandaid', effect: 'fx-paper-plane',
       }),
     },
     {
-      label: 'ARTIST',
+      label: 'POP-BUNS',
       shape: 'square',
-      spec: makeSpec('common', 'pal-cream-soft', {
-        bg: 'bg-note', face: 'face-egg', eyes: 'eyes-oval', brows: 'brows-arch',
-        mouth: 'mouth-smile', hair: 'hair-curls', accessory: 'acc-beret', effect: 'fx-bulb',
+      spec: makeSpec('common', 'pal-soft-pastel', {
+        bg: 'bg-polka', face: 'face-egg', eyes: 'eyes-happy', brows: 'brows-bandaid',
+        mouth: 'mouth-bubblegum', hair: 'hair-space-buns', accessory: 'acc-none', effect: 'fx-confetti',
       }),
     },
     {
@@ -179,11 +178,11 @@ function buildHero(): string {
       }),
     },
     {
-      label: 'ORBITER',
+      label: 'LIGHTNING',
       shape: 'square',
-      spec: makeSpec('epic', 'pal-brand', {
-        bg: 'bg-blocks', face: 'face-capsule', eyes: 'eyes-wink', brows: 'brows-raised',
-        mouth: 'mouth-tongue', hair: 'hair-twintails', accessory: 'acc-cyber-globes', effect: 'fx-orbit',
+      spec: makeSpec('legendary', 'pal-royal-gold', {
+        bg: 'bg-blocks', face: 'face-capsule', eyes: 'eyes-spiral', brows: 'brows-flame',
+        mouth: 'mouth-grin', hair: 'hair-lightning', accessory: 'acc-camera', effect: 'fx-manga-speed',
       }),
     },
     {
@@ -201,7 +200,7 @@ function buildHero(): string {
     // 顶部编辑栏
     `<rect x="20" y="16" width="920" height="34" fill="${PORCELAIN}" stroke="${INK}" stroke-width="1.5"/>`,
     `<rect x="28" y="24" width="18" height="18" fill="${BRAND}"/>`,
-    `<text x="56" y="37" font-family="${FONT_MONO}" font-size="11.5" font-weight="700" fill="${INK}">@AKAIROS/AVATAR-GACHA · 139 PARTS × 9 SLOTS · 7 THEME SETS · ZERO DEPENDENCIES</text>`,
+    `<text x="56" y="37" font-family="${FONT_MONO}" font-size="11.5" font-weight="700" fill="${INK}">@AKAIROS/AVATAR-GACHA · 168 PARTS × 9 SLOTS · 7 THEME SETS · ZERO DEPENDENCIES</text>`,
     tagChip(828, 24, 'PURE SVG', { bg: MARKER, fg: INK, w: 98, h: 18 }),
   ];
 

@@ -10,7 +10,7 @@
   </p>
   <p>
     <img src="https://img.shields.io/badge/Dependencies-0-16A34A" alt="Zero Dependencies" />
-    <img src="https://img.shields.io/badge/Parts-139%20%C3%97%209%20Slots-111827" alt="139 Parts across 9 Slots" />
+    <img src="https://img.shields.io/badge/Parts-168%20%C3%97%209%20Slots-111827" alt="168 Parts across 9 Slots" />
     <img src="https://img.shields.io/badge/Types-TypeScript-3178C6" alt="TypeScript Included" />
     <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License" />
   </p>
@@ -24,9 +24,9 @@
 
 ## Highlights
 
-- **Zero Runtime Dependencies (~36 kB packed)**: Pure TypeScript string-composed SVG. Works identically in browsers, Node.js, Bun, Deno, and Cloudflare Workers / Edge runtimes with no Canvas or DOM required.
+- **Zero Runtime Dependencies (~45 kB packed)**: Pure TypeScript string-composed SVG. Works identically in browsers, Node.js, Bun, Deno, and Cloudflare Workers / Edge runtimes with no Canvas or DOM required.
 - **One-Line Deterministic Avatars**: Built-in `FNV-1a + Mulberry32` PRNG maps any `userId`, `email`, or username to the exact same illustrated avatar with zero database storage.
-- **139 Hand-Drawn Parts × 9 Slots**: `bg` (15), `palette` (19), `face` (11), `eyes` (19), `brows` (7), `mouth` (12), `hair` (20), `accessory` (21), and `effect` (15) with bidirectional occlusion compatibility guards.
+- **168 Hand-Drawn Parts × 9 Slots**: `bg` (17), `palette` (22), `face` (13), `eyes` (22), `brows` (10), `mouth` (14), `hair` (24), `accessory` (25), and `effect` (21) with bidirectional occlusion compatibility guards.
 - **Dual Shape & Dynamic Brand Tint**: Supports both `square` and `circle` output (circular crop scales composition and closes shoulder strokes) plus 4-shade dynamic `tint` derivation from any `#RRGGBB` hex color.
 - **Lightweight Server Subpath (`./catalog`)**: Ships roll logic, theme sets, rarity weights, and metadata with **zero SVG strings** so backends only store a ~180-byte JSON `spec`.
 

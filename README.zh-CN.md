@@ -3,7 +3,7 @@
   <h1>avatar-gacha</h1>
   <p>
     <strong>零依赖的手绘风 SVG 头像生成引擎与趣味头像扭蛋站。</strong><br />
-    <strong>139 个手绘部件 × 9 大槽位 × 7 套主题套装 × 软/硬保底机制。</strong> 一行代码告别丑陋默认头像，或轻松接入可互动换装体验。
+    <strong>168 个手绘部件 × 9 大槽位 × 7 套主题套装 × 软/硬保底机制。</strong> 一行代码告别丑陋默认头像，或轻松接入可互动换装体验。
   </p>
   <p>
     <a href="README.md">English</a> | <strong>简体中文</strong>
@@ -12,7 +12,7 @@
     <a href="packages/avatar/README.md"><img src="https://img.shields.io/badge/npm-%40akairos%2Favatar--gacha-750EE4?logo=npm&logoColor=white" alt="@akairos/avatar-gacha" /></a>
     <a href="https://github.com/k7airos/avatar-gacha/actions/workflows/ci.yml"><img src="https://github.com/k7airos/avatar-gacha/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
     <a href="packages/avatar/package.json"><img src="https://img.shields.io/badge/%E8%BF%90%E8%A1%8C%E6%97%B6%E4%BE%9D%E8%B5%96-0-16A34A" alt="零依赖" /></a>
-    <a href="packages/avatar/src/catalog.ts"><img src="https://img.shields.io/badge/%E9%83%A8%E4%BB%B6%E5%BA%93-139%20%C3%97%209%20%E6%A7%BD%E4%BD%8D-111827" alt="139 个部件 × 9 大槽位" /></a>
+    <a href="packages/avatar/src/catalog.ts"><img src="https://img.shields.io/badge/%E9%83%A8%E4%BB%B6%E5%BA%93-168%20%C3%97%209%20%E6%A7%BD%E4%BD%8D-111827" alt="168 个部件 × 9 大槽位" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT 开源协议" /></a>
   </p>
 </div>
@@ -21,10 +21,10 @@
 
 <p align="center">
   <img src="docs/assets/showcase-hero.svg" alt="avatar-gacha 手绘 SVG 头像精选展示：覆盖多主题套装、稀有度边框、双形态与品牌色染色" width="100%" /><br />
-  <sub><strong>139 个手绘部件 · 7 套主题套装 · 纯 SVG 拼接</strong> — 既可一行生成确定性默认头像，也支持内置防穿模约束的趣味扭蛋抽取</sub>
+  <sub><strong>168 个手绘部件 · 7 套主题套装 · 纯 SVG 拼接</strong> — 既可一行生成确定性默认头像，也支持内置防穿模约束的趣味扭蛋抽取</sub>
 </p>
 
-> **核心能力在 npm 包**：所有生成与渲染能力都封装在 **[`@akairos/avatar-gacha`](packages/avatar/README.md)**（`packages/avatar`）——零运行时依赖、打包仅约 `36 kB`，同时提供开箱即用渲染入口（`.`）与纯后端轻量抽取子路径（`./catalog`）。
+> **核心能力在 npm 包**：所有生成与渲染能力都封装在 **[`@akairos/avatar-gacha`](packages/avatar/README.md)**（`packages/avatar`）——零运行时依赖、打包仅约 `45 kB`，同时提供开箱即用渲染入口（`.`）与纯后端轻量抽取子路径（`./catalog`）。
 
 <table>
   <tr>
@@ -126,8 +126,8 @@ const dataUri = avatarToDataUri(svg);
 
 | 对比维度 | `@akairos/avatar-gacha` | 几何像素块 / 首字母头像 | 第三方在线头像 API |
 | --- | --- | --- | --- |
-| **体积与依赖** | 零运行时依赖，纯 TypeScript 拼接 SVG（打包仅 ~36 kB） | 轻量但视觉单一 | 每次渲染都要发外部网络请求 |
-| **视觉质感** | **139** 个手绘部件 + 双向兼容白名单（不穿模、不遮挡） | 抽象色块或纯字母 | 样式固定，深度定制困难 |
+| **体积与依赖** | 零运行时依赖，纯 TypeScript 拼接 SVG（打包仅 ~45 kB） | 轻量但视觉单一 | 每次渲染都要发外部网络请求 |
+| **视觉质感** | **168** 个手绘部件 + 双向兼容白名单（不穿模、不遮挡） | 抽象色块或纯字母 | 样式固定，深度定制困难 |
 | **隐私与稳定性** | 100% 本地确定性计算（`FNV-1a + Mulberry32`） | 本地计算 | 暴露用户 ID / 邮箱，受外部限流影响 |
 | **品牌与形态适配** | 原生方形 / 圆形构图微调 + 4 阶品牌色 `tint` 派生 | 仅单背景色 | 通常不支持细粒度品牌色联动 |
 | **可玩性与扩展** | 原生支持稀有度框、软/硬保底、9 槽锁定与主题套装 | 无 | 仅静态生成 |
@@ -135,19 +135,19 @@ const dataUri = avatarToDataUri(svg);
 
 ## 部件库与内置套装
 
-当前内置 **139 个手绘部件**，覆盖 **9 大槽位**与 **4 档稀有度**（普通 `common` 73、稀有 `rare` 36、史诗 `epic` 17、传说 `legendary` 13）：
+当前内置 **168 个手绘部件**，覆盖 **9 大槽位**与 **4 档稀有度**（普通 `common` 75、稀有 `rare` 47、史诗 `epic` 27、传说 `legendary` 19）：
 
 | 槽位 | 编号前缀 | 数量 | 图层职责 |
 | --- | --- | :---: | --- |
-| `bg` | `bg-` | 15 | 背景底纹（网格、终端、波点、星空、日出等） |
-| `palette` | `pal-` | 19 | 成套配色（肤色、墨线、发色、衣领、腮红与强调色） |
-| `face` | `face-` | 11 | 脸型基础（人类脸型与猫猫脸型） |
-| `eyes` | `eyes-` | 19 | 多种眼神神态与猫品种专属眼型 |
-| `brows` | `brows-` | 7 | 眉形与情绪细节 |
-| `mouth` | `mouth-` | 12 | 表情嘴型、喵喵嘴与胡须等 |
-| `hair` | `hair-` | 20 | 含前/后双图层的发型与猫耳毛发细节 |
-| `accessory` | `acc-` | 21 | 眼镜、VR 头显、耳机、红围巾、机械球、铃铛等 |
-| `effect` | `fx-` | 15 | 光环、王冠、代码漂浮、音符、彩虹与星芒特效 |
+| `bg` | `bg-` | 17 | 背景底纹（网格、终端、波普半调、霓虹地平线、星空、日出等） |
+| `palette` | `pal-` | 22 | 成套配色（肤色、墨线、发色、衣领、腮红与强调色） |
+| `face` | `face-` | 13 | 脸型基础（人类、精灵、机甲屏与猫猫脸型） |
+| `eyes` | `eyes-` | 22 | 眼神神态、蚊香眼、战术目镜、星芒与猫品种专属眼型 |
+| `brows` | `brows-` | 10 | 眉形、创可贴眉、闪电眉与燃魂眉 |
+| `mouth` | `mouth-` | 14 | 表情嘴型、小虎牙、泡泡糖与喵喵嘴等 |
+| `hair` | `hair-` | 24 | 含前/后双图层的发型（双丸子、公主切、麻花辫、闪电呆毛与猫耳毛发） |
+| `accessory` | `acc-` | 25 | 眼镜、赛博护目镜、头顶小鸭、复古相机、红围巾、机械球、铃铛等 |
+| `effect` | `fx-` | 21 | 黑胶光环、纸飞机、彩纸喷射、漫画速度线、小乌云、复古弹窗、光环与王冠 |
 
 ### 内置主题套装（`sets` / `setIds`）
 
@@ -171,7 +171,7 @@ const dataUri = avatarToDataUri(svg);
 | **9 槽锁定与套装** | 支持整行点击锁定与一键全部解锁（普通/稀有锁定免费，史诗/传说仅 +1 次）；可选主题套装保底带出至少 2 个兼容部件 |
 | **双形态 & 幸运色** | 方形 / 圆形实时切换、自定义 `#RRGGBB` 幸运色染色、`1024px` 高清 PNG 与原样 SVG 一键导出 |
 | **历史胶片 & 分享** | 保留本次会话最近 10 抽胶片对比；每次抽取生成 1 天只读分享页 `/r/<id>/`，完整展示 9 大部件配方 |
-| **互动图鉴 & 增长** | 139 部件图鉴支持按稀有度筛选、套装样例刷新与点击灯箱试穿；可选开启邀请码奖励与 GitHub OAuth 登录持久化 |
+| **互动图鉴 & 增长** | 168 部件图鉴支持按稀有度筛选、套装样例刷新与点击灯箱试穿；可选开启邀请码奖励与 GitHub OAuth 登录持久化 |
 
 ### 目录结构
 
@@ -184,7 +184,7 @@ avatar-gacha/
 ├── server/                   # 访客 Cookie、CSRF、限流、SQLite 账本、邀请裂变与 GitHub OAuth
 ├── docs/assets/              # 由 @akairos/avatar-gacha 确定性生成的 README 矢量展示图
 ├── scripts/                  # 素材生成、单部件预览、套装概率平衡测试与快照脚本
-└── tests/                    # 361 个 Vitest 用例（SVG 渲染、兼容白名单、保底与套装概率测试）
+└── tests/                    # 419 个 Vitest 用例（SVG 渲染、兼容白名单、保底与套装概率测试）
 ```
 
 ## 本地开发
@@ -200,7 +200,7 @@ pnpm dev          # 启动本地 Nuxt 4 开发服务：http://localhost:4599
 ### 常用命令
 
 ```bash
-pnpm test                           # 编译子包并运行全部 361 个 Vitest 测试用例
+pnpm test                           # 编译子包并运行全部 419 个 Vitest 测试用例
 pnpm build                          # 构建 npm 子包与 Nuxt 4 生产产物
 pnpm build:pkg                      # 仅编译 packages/avatar
 pnpm dev:topup [次数]               # 本地调试：为访客账本充值并重置今日限额
